@@ -10,8 +10,6 @@ import org.apache.ibatis.annotations.Update;
 
 @Mapper
 public interface WorkMapper {
-    @Select("select * from work_info order by create_date desc")
-    List<WorkInfo> findAllWork();
     @Select("select * from workinfo where workid=#{workid}")
     WorkInfo findworkBYID(Integer workid);
     @Select("select work.*,user.uname from work_info work join user_info user on work.uid = user.uid order by work.create_date desc")

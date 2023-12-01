@@ -5,7 +5,7 @@ import com.example.beathub.vo.voWorkUser;
 
 
 public interface WorkService {
-    List<WorkInfo> findAllWork();
+
     WorkInfo findworkBYID(Integer workid);
     Integer deleteBYID(WorkInfo workid);
     Integer updateWork(WorkInfo work);
