@@ -1,7 +1,6 @@
 package com.example.beathub.service;
 
 import com.example.beathub.entity.CollectInfo;
-import com.example.beathub.mapper.voUserWorkCollect;
 
 import java.util.List;
 

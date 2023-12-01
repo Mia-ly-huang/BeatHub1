@@ -2,7 +2,6 @@ package com.example.beathub.service;
 
 import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.mapper.CollectMapper;
-import com.example.beathub.mapper.voUserWorkCollect;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
