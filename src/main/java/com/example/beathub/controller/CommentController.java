@@ -10,7 +10,7 @@ import java.util.List;
 @RestController
 @RequestMapping("comment")
 @CrossOrigin
-public class CommentController {
+public class CommentController<voUserWorkComment> {
     @Autowired
     private CommentService service;
 
@@ -19,8 +19,8 @@ public class CommentController {
      * 返回所有评论信息 http://localhost:8080/comment/list
      */
     @GetMapping("list")
-    public List<voUserWorkComment> getAllComment(String workname){
-        List<voUserWorkComment> infoList = service.findCommentByName(workname);
+    public List<voUserWorkComment> getAllComment(Integer cmid){
+        List<voUserWorkComment> infoList = service.findCommentById(cmid);
         return infoList;
     }
 }

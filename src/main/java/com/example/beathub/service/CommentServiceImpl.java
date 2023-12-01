@@ -22,4 +22,11 @@ public class CommentServiceImpl<voUserWorkComment> implements CommentService{
     public List<voUserWorkComment> findCommentById(Integer cmid) {
         return (List<voUserWorkComment>) mapper.findCommentById(cmid);
     }
+
+    @Override
+    public List findCommentByName(String workname) {
+        return null;
+    }
+
+
 }

@@ -9,7 +9,7 @@ import java.util.List;
 
 @Mapper
 
-public interface CollectMapper {
+public interface CollectMapper<voUserWorkCollect> {
     @Select("select W.workid,C.collectid,W.workname,W.worksort,U.uid\n"+
             "from collectinfo C \n"+
             "join workinfo W on C.workid=W.workid\n" +

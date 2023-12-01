@@ -4,7 +4,7 @@ import com.example.beathub.entity.CollectInfo;
 
 import java.util.List;
 
-public interface CollectService {
+public interface CollectService<voUserWorkCollect> {
     List<voUserWorkCollect>findAllCollect();
     List<CollectInfo> findLikeByName(String workname);
 }
