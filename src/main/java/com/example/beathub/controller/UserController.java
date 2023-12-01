@@ -1,10 +1,8 @@
 package com.example.beathub.controller;
-
+import com.example.beathub.entity.UserInfo;
 import com.example.beathub.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("user")
@@ -12,4 +10,34 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
     @Autowired
     private UserService service;
+    /**
+     * 修改学生信息： http://localhost:8080/stu/update post请求
+     * @param userInfo
+     * @return
+     */
+    @PostMapping("update")
+    public Integer updateUser(@RequestBody UserInfo userInfo){
+        return service.updateUser(userInfo);
+    }
+
+    /**
+     * 根据主键编号提取用户信息： http://localhost:8080/get/#{id}    get请求
+     * @return
+     */
+    @GetMapping("/get/{id}")
+    public UserInfo getUserBYID(@PathVariable("id") Integer uid){
+        UserInfo info =service.findUserBYID(uid);
+        return info;
+    }
+
+    /**
+     * 根据主键编号删除用户信息：http://localhost:8080/del/#{id}
+     * @param uid
+     * @return
+     */
+    @GetMapping("/del/{id}")
+    public Integer deleteBYID(@PathVariable("id") Integer uid){
+        return service.deleteBYID(uid);
+    }
+
 }
