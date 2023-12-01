@@ -19,9 +19,14 @@ public class LikeController {
     /**
      *返回所有点赞信息 http://localhost:8080/like/list
      */
+//    @GetMapping("/list")
+//    public List<voUserWorkLike> getAllLike(){
+//        List<voUserWorkLike> infoList = service.findAllLike();
+//        return infoList;
+//    }
     @GetMapping("/list")
-    public List<voUserWorkLike> getAllLike(){
-        List<voUserWorkLike> infoList = service.findAllLike();
+    public List<voUserWorkLike> getAllLike(String workname){
+        List<voUserWorkLike> infoList = service.findLikeByName(workname);
         return infoList;
     }
 }

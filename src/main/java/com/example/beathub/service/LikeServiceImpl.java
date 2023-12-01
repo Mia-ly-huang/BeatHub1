@@ -17,4 +17,9 @@ public class LikeServiceImpl implements LikeService{
         List<voUserWorkLike> allLike = mapper.findAllLike();
         return allLike;
     }
+
+    @Override
+    public List<voUserWorkLike> findLikeByName(String workname) {
+        return mapper.findLikeByName(workname);
+    }
 }
