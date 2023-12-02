@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.mapper.CommentMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -7,26 +8,27 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
-public class CommentServiceImpl<voUserWorkComment> implements CommentService{
+public class CommentServiceImpl implements CommentService{
 
     @Autowired
     private CommentMapper mapper;
 
     @Override
-    public List<voUserWorkComment> findAllComment() {
-        List<voUserWorkComment> allComment = (List<voUserWorkComment>) mapper.findAllComment();
+    public List<CommentInfo> findAllComment() {
+        List<CommentInfo> allComment = mapper.findAllComment();
         return allComment;
     }
 
     @Override
-    public List<voUserWorkComment> findCommentById(Integer cmid) {
-        return (List<voUserWorkComment>) mapper.findCommentById(cmid);
+    public CommentInfo findCommentById(Integer cmid) {
+        CommentInfo info = mapper.findCommentById(cmid);
+        return info;
     }
 
     @Override
-    public List findCommentByName(String workname) {
-        return null;
+    public Integer deleteById(Integer cmid) {
+        return mapper.deleteById(cmid);
     }
 
-
 }
+

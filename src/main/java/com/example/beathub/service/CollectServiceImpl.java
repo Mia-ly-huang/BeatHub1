@@ -13,13 +13,19 @@ public class CollectServiceImpl implements CollectService{
     private CollectMapper mapper;
 
     @Override
-    public List<voUserWorkCollect> findAllCollect() {
-        List<voUserWorkCollect> allCollect = mapper.findAllCollect();
+    public List<CollectInfo> findAllCollect() {
+        List<CollectInfo> allCollect = mapper.findAllCollect();
         return allCollect;
     }
 
     @Override
-    public List<CollectInfo> findLikeByName(String workname) {
-        return mapper.findCollectByName(workname);
+    public CollectInfo findCollectByName(String workname) {
+        return (CollectInfo) mapper.findCollectByName(workname);
     }
+
+    @Override
+    public Integer deletaByName(String workname) {
+        return mapper.deleteByName(workname);
+    }
+
 }

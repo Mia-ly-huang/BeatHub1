@@ -1,11 +1,12 @@
 package com.example.beathub.service;
 
 import com.example.beathub.entity.CommentInfo;
+import com.example.beathub.vo.voUserWorkComment;
 
 import java.util.List;
-public interface CommentService<voUserWorkComment> {
-    List<voUserWorkComment>findAllComment();
-    List<voUserWorkComment>findCommentById(Integer cmid);
+public interface CommentService {
+    List<CommentInfo>findAllComment();
+CommentInfo findCommentById(Integer cmid);
 
-    <voUserWorkComment> List<voUserWorkComment> findCommentByName(String workname);
+    Integer deleteById(Integer cmid);
 }

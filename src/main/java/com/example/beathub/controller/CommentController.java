@@ -19,8 +19,10 @@ public class CommentController<voUserWorkComment> {
      * 返回所有评论信息 http://localhost:8080/comment/list
      */
     @GetMapping("list")
-    public List<voUserWorkComment> getAllComment(Integer cmid){
-        List<voUserWorkComment> infoList = service.findCommentById(cmid);
-        return infoList;
+    public List<CommentInfo> findAllComment(){
+        return service.findAllComment();
     }
+
+    @GetMapping("/del/{id}")
+    public Integer deleteById(@PathVariable("id") Integer cmid){return  service.deleteById(cmid);}
 }

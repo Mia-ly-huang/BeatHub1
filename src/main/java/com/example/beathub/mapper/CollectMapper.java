@@ -23,4 +23,7 @@ public interface CollectMapper<voUserWorkCollect> {
             "where W.workname LIKE '%{workname}'\n"+
             "ORDER BY collectid")
     List<CollectInfo> findCollectByName(String workname);
+
+    @Delete(("DELETE FROM collectinfo WHERE  workid= #{workid}"))
+    Integer deleteByName(String workname);
 }

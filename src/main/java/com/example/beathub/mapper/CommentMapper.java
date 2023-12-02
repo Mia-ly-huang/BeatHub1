@@ -21,5 +21,9 @@ public interface CommentMapper<voUserWorkComment> {
             "join workinfo W on C.workid=W.workid\n" +
             "join userinfo U on C.uid=U.uid\n" +
             "ORDER BY cmid")
-    List<voUserWorkComment> findCommentById(Integer cmid);
+    CommentInfo findCommentById(Integer cmid);
+
+    @Delete("DELETE FROM commentinfo WHERE cmid = #{cmid}")
+    Integer deleteById(Integer cmid);
+
 }
