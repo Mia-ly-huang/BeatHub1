@@ -2,6 +2,7 @@ package com.example.beathub.controller;
 
 import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.service.CommentService;
+import com.example.beathub.vo.voUserWorkComment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -10,7 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("comment")
 @CrossOrigin
-public class CommentController<voUserWorkComment> {
+public class CommentController {
     @Autowired
     private CommentService service;
 
@@ -18,9 +19,13 @@ public class CommentController<voUserWorkComment> {
      *
      * 返回所有评论信息 http://localhost:8080/comment/list
      */
+//    @GetMapping("list")
+//    public List<CommentInfo> findAllComment(){
+//        return service.findAllComment();
+//    }
     @GetMapping("list")
-    public List<CommentInfo> findAllComment(){
-        return service.findAllComment();
+    public List<voUserWorkComment> findCommentByUname(String uname){
+        return service.findCommentByUname(uname);
     }
 
     @GetMapping("/del/{id}")

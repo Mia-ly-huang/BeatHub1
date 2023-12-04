@@ -1,5 +1,6 @@
 package com.example.beathub.mapper;
 
+import com.example.beathub.vo.voUserWorkComment;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import com.example.beathub.entity.CommentInfo;
@@ -9,19 +10,20 @@ import java.util.List;
 
 @Mapper
 
-public interface CommentMapper<voUserWorkComment> {
+public interface CommentMapper {
     @Select("select C.cmid,U.uid,W.workid,C.create_date\n" +
             "from commentinfo C\n"+
             "join workinfo W on C.workid=W.workid\n" +
             "join userinfo U on C.uid=U.uid\n")
     List<voUserWorkComment> findAllComment();
 
-    @Select("select C.cmid,U.uid,W.workid,C.create_date\n" +
+    @Select("select C.cmid,U.uid,W.workid,U.uname,W.workname,U.phone,C.cmcontent,C.create_date\n" +
             "from commentinfo C\n"+
             "join workinfo W on C.workid=W.workid\n" +
             "join userinfo U on C.uid=U.uid\n" +
+            "where U.uname like '%${uname}%' " +
             "ORDER BY cmid")
-    CommentInfo findCommentById(Integer cmid);
+    List<voUserWorkComment> findCommentByUname(String uname);
 
     @Delete("DELETE FROM commentinfo WHERE cmid = #{cmid}")
     Integer deleteById(Integer cmid);

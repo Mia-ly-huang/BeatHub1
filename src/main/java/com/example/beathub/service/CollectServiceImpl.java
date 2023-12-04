@@ -1,7 +1,7 @@
 package com.example.beathub.service;
 
-import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.mapper.CollectMapper;
+import com.example.beathub.vo.voUserWorkCollect;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -13,19 +13,25 @@ public class CollectServiceImpl implements CollectService{
     private CollectMapper mapper;
 
     @Override
-    public List<CollectInfo> findAllCollect() {
-        List<CollectInfo> allCollect = mapper.findAllCollect();
+    public List<voUserWorkCollect> findAllCollect() {
+        List<voUserWorkCollect> allCollect = mapper.findAllCollect();
         return allCollect;
     }
 
     @Override
-    public CollectInfo findCollectByName(String workname) {
-        return (CollectInfo) mapper.findCollectByName(workname);
+    public List<voUserWorkCollect> findCollectByName(String workname) {
+        return mapper.findCollectByName(workname);
     }
 
     @Override
     public Integer deletaByName(String workname) {
         return mapper.deleteByName(workname);
     }
+
+    @Override
+    public List<voUserWorkCollect> findCollectById(Integer collectid) {
+        return mapper.findCollectById(collectid);
+    }
+
 
 }

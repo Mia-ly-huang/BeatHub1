@@ -5,8 +5,7 @@ import com.example.beathub.vo.voUserWorkComment;
 
 import java.util.List;
 public interface CommentService {
-    List<CommentInfo>findAllComment();
-CommentInfo findCommentById(Integer cmid);
-
+    List<voUserWorkComment>findAllComment();
+    List<voUserWorkComment> findCommentByUname(String uname);
     Integer deleteById(Integer cmid);
 }

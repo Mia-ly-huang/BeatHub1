@@ -2,6 +2,7 @@ package com.example.beathub.service;
 
 import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.mapper.CommentMapper;
+import com.example.beathub.vo.voUserWorkComment;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,15 +15,14 @@ public class CommentServiceImpl implements CommentService{
     private CommentMapper mapper;
 
     @Override
-    public List<CommentInfo> findAllComment() {
-        List<CommentInfo> allComment = mapper.findAllComment();
+    public List<voUserWorkComment> findAllComment() {
+        List<voUserWorkComment> allComment = mapper.findAllComment();
         return allComment;
     }
 
     @Override
-    public CommentInfo findCommentById(Integer cmid) {
-        CommentInfo info = mapper.findCommentById(cmid);
-        return info;
+    public List<voUserWorkComment> findCommentByUname(String uname) {
+        return mapper.findCommentByUname(uname);
     }
 
     @Override
