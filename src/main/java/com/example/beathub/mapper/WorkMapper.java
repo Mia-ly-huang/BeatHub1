@@ -7,6 +7,9 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
+import org.springframework.web.bind.annotation.*;
+import java.util.ArrayList;
+
 
 @Mapper
 public interface WorkMapper {
@@ -34,6 +37,6 @@ public interface WorkMapper {
     List<voWorkUser> findWorkBYworksort4(@Param("worksort") String worksort,@Param("workname") String workname);
     @Delete("delete from workinfo where workid=#{workid}")
     Integer deleteBYID(Integer workid);
-    @Update("update workinfo set workname=#{workname},introduction=#{introduction},worksort=#{worksort},work=#{work},cover=#{cover},state = #{state},creat_date=#{creat_date} where workid=#{workid}")
-    Integer updateWork(WorkInfo workinfo);
+    @Update("update workinfo set workid=#{workid},workname=#{workname},introduction=#{introduction},worksort=#{worksort},work=#{work},cover=#{cover},state = #{state},creat_date=#{creat_date} ,uid=#{uid}where workid=#{workid}")
+    Integer updateWork(WorkInfo work);
 }

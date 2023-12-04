@@ -44,16 +44,16 @@ public class WorkController {
 
 
 
-    /**根据主键编号查询作品信息：http://localhost:8080/work/get/#{id}
+    /**根据主键编号查询作品信息：http://localhost:8080/work/get/#{workid}
      * @param workid
      * @return
      */
     @GetMapping("/get/{workid}")
-    public List<voWorkUser> getWork(@PathVariable("workid") Integer workid){
-        return service.findAllWorkAndUser(workid);
-
+    public voWorkUser getWork(@PathVariable("workid") Integer workid){
+        //return service.findAllWorkAndUser(workid);
+        return service.findAllWorkAndUser(workid).get(0);
     }
-    /**根据主键编号删除作品信息：http://localhost:8080/work/del/#{id}，编号随意，只要数据库中存在
+    /**根据主键编号删除作品信息：http://localhost:8080/work/del/#{workid}，编号随意，只要数据库中存在
      * @param workid
      * @return
      */
@@ -63,12 +63,12 @@ public class WorkController {
     }
 
     /**更新作品信息：http://localhost:8080/work/update/  post请求
-     * @param workinfo
+     * @param work
      * @return
      */
     @PostMapping ("update")
-    public Integer updateWork(@RequestBody WorkInfo workinfo){
-        return service.updateWork(workinfo);
+    public Integer updateWork(@RequestBody WorkInfo work){
+        return service.updateWork(work);
     }
 }
 
