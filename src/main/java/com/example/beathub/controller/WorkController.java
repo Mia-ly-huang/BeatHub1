@@ -18,9 +18,9 @@ public class WorkController {
      *返回所有专栏作品信息 http://localhost:8080/work/list1/{workname}
      */
     @GetMapping("/list1")
-    public List<voWorkUser> getAllWork1(String worksort ,String workname){
+    public List<voWorkUser> getAllWork1(String worksort ,String workname,String state,String uname){
         List<voWorkUser> infoList1 = new ArrayList<>();
-        infoList1 = service.findWorkBYworksort1(worksort,workname);
+        infoList1 = service.findWorkBYworksort1(worksort,workname,state,uname);
         return infoList1;
     }
     @GetMapping("/list2")
