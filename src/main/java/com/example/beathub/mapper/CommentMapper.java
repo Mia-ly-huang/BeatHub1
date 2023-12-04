@@ -1,5 +1,6 @@
 package com.example.beathub.mapper;
 
+import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
@@ -11,7 +12,7 @@ import java.util.List;
 @Mapper
 
 public interface CommentMapper {
-    @Select("select C.cmid,U.uid,W.workid,C.create_date\n" +
+    @Select("select C.cmid,U.uid,W.workid,C.create_date,U.uname\n" +
             "from commentinfo C\n"+
             "join workinfo W on C.workid=W.workid\n" +
             "join userinfo U on C.uid=U.uid\n")
@@ -28,4 +29,10 @@ public interface CommentMapper {
     @Delete("DELETE FROM commentinfo WHERE cmid = #{cmid}")
     Integer deleteById(Integer cmid);
 
+    @Select("select W.workid,C.cmid,W.workname,W.worksort,C.create_date,U.uid,U.phone,U.uname,C.cmcontent\n"+
+            "from commentinfo C \n"+
+            "join workinfo W on C.workid=W.workid\n" +
+            "join userinfo U on C.uid = U.uid\n"+
+            "where C.cmid= #{cmid} \n")
+    List<voUserWorkComment> findCommentById(Integer cmid);
 }

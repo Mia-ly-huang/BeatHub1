@@ -4,6 +4,7 @@ import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.service.CollectService;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
+import com.example.beathub.vo.voWorkUser;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -25,8 +26,8 @@ public class CollectController {
     public Integer deleteByName(@PathVariable("id") String workname){
         return service.deletaByName(workname);
     }
-    @GetMapping("/get/{collectid}")
-    public List<voUserWorkCollect> findCollectById(@PathVariable("collectid") Integer collectid){
-        return service.findCollectById(collectid);
+    @GetMapping("/get/{id}")
+    public voUserWorkCollect getCollect(@PathVariable("id") Integer collectid){
+        return service.findCollectById(collectid).get(0);
     }
 }
