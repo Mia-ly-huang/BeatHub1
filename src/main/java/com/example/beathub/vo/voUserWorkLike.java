@@ -18,6 +18,10 @@ public class voUserWorkLike {
     private String worksort;
     private String state;
     private String cover;
+    private Integer videocount;
+    private Integer commentcount;
+    private Integer textcount;
+    private Integer musiccount;
 
 }
 

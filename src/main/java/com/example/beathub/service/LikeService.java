@@ -7,4 +7,6 @@ import java.util.List;
 public interface LikeService {
     List<voUserWorkLike> findAllLike();
     List<voUserWorkLike> findLikeByName(String workname);
+    Integer deleteBylikeid(Integer likeid);
+    List<voUserWorkLike> findvideoLike();
 }

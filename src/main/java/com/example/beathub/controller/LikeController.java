@@ -3,10 +3,7 @@ package com.example.beathub.controller;
 import com.example.beathub.service.LikeService;
 import com.example.beathub.vo.voUserWorkLike;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -16,6 +13,11 @@ import java.util.List;
 public class LikeController {
     @Autowired
     private LikeService service;
+    @GetMapping("/videolike")
+    public List<voUserWorkLike> findVideoLike(){
+        return service.findvideoLike();
+    }
+
     /**
      *返回所有点赞信息 http://localhost:8080/like/list
      */
@@ -28,5 +30,9 @@ public class LikeController {
     public List<voUserWorkLike> getAllLike(String workname){
         List<voUserWorkLike> infoList = service.findLikeByName(workname);
         return infoList;
+    }
+    @GetMapping("/del/{likeid}")
+    public Integer deleteBylikeid(@PathVariable("likeid") Integer likeid){
+        return service.deleteBylikeid(likeid);
     }
 }

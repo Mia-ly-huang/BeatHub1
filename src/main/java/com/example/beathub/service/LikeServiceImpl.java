@@ -11,6 +11,10 @@ import java.util.List;
 public class LikeServiceImpl implements LikeService{
     @Autowired
     private LikeMapper mapper;
+    @Override
+    public List<voUserWorkLike> findvideoLike() {
+        return mapper.findvideoLike();
+    }
 
     @Override
     public List<voUserWorkLike> findAllLike() {
@@ -22,4 +26,11 @@ public class LikeServiceImpl implements LikeService{
     public List<voUserWorkLike> findLikeByName(String workname) {
         return mapper.findLikeByName(workname);
     }
+
+    @Override
+    public Integer deleteBylikeid(Integer likeid) {
+        return mapper.deleteBylikeid(likeid);
+    }
+
+
 }
