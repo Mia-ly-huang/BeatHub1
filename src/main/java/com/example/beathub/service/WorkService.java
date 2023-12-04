@@ -6,7 +6,7 @@ import com.example.beathub.vo.voWorkUser;
 
 public interface WorkService {
     Integer deleteBYID(Integer workid);
-    Integer updateWork(WorkInfo workinfo);
+    Integer updateWork(WorkInfo work);
     List<voWorkUser> findAllWorkAndUser(Integer workid);
 
     List<voWorkUser> findWorkBYworksort1(String worksort,String workname);

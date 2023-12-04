@@ -15,7 +15,7 @@ public class WorkServiceImpl implements WorkService{
             return mapper.deleteBYID(workid);
         }
         @Override
-        public Integer updateWork(WorkInfo workinfo) {return mapper.updateWork(workinfo);
+        public Integer updateWork(WorkInfo work) {return mapper.updateWork(work);
     }
          @Override
          public List<voWorkUser> findAllWorkAndUser(Integer workid) {
