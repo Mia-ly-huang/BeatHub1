@@ -1,6 +1,8 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.UserInfo;
 import com.example.beathub.service.UserService;
+import com.example.beathub.vo.voUserWorkLike;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -12,6 +14,12 @@ import java.util.List;
 public class UserController {
     @Autowired
     private UserService service;
+
+    @GetMapping("/pages")
+    public PageInfo<UserInfo> getPagesUser(Integer pageNum, Integer pageSize, String uname){
+        PageInfo<UserInfo> pageInfo = service.findUserPages(pageNum,pageSize,uname);
+        return pageInfo;
+    }
     @GetMapping("list")
     public List<UserInfo> findAllUser(String uname){
         return service.findAllUser(uname);
