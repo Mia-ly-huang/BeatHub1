@@ -11,5 +11,6 @@ public class AdminInfo {
         private String adminsort;
         private Date create_date;
         private String phone;
+        private String adminword;
 
     }

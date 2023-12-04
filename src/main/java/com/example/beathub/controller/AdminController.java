@@ -1,8 +1,11 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.AdminInfo;
+import com.example.beathub.entity.UserInfo;
 import com.example.beathub.service.AdminService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("admin")
@@ -10,6 +13,10 @@ import org.springframework.web.bind.annotation.*;
 public class AdminController {
     @Autowired
     private AdminService service;
+    @GetMapping("list")
+    public List<AdminInfo> findalladmin(String adminname){
+        return service.findAllAdmin(adminname);
+    }
 
     @PostMapping("update")
     public Integer updateAdmin(@RequestBody AdminInfo adminInfo){return service.updateAdmin(adminInfo);}

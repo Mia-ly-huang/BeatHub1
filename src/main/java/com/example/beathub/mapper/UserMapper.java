@@ -1,20 +1,17 @@
 package com.example.beathub.mapper;
 
 import com.example.beathub.entity.UserInfo;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
-import org.apache.ibatis.annotations.Update;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
 
 @Mapper
 
 public interface UserMapper {
-    @Select("select * from userinfo order by create_date desc")
-    List<UserInfo> findAllUser();
+    @Select("select * from userinfo  WHERE userinfo.uname like '%${uname}%' order by uid desc \n")
+    List<UserInfo> findAllUser(@Param("uname") String uname );
 
-    @Select("SELECT uid,uname,udate,phone FROM userinfo WHERE uid = #{uid}")
+    @Select("SELECT uid,uname,udate,phone,uinterest,upassword,usex FROM userinfo WHERE uid = #{uid}\n")
     UserInfo findUserBYID(Integer uid);
 
     @Delete("DELETE FROM userinfo WHERE uid = #{uid}")

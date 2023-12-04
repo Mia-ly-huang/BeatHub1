@@ -5,7 +5,7 @@ import com.example.beathub.entity.AdminInfo;
 import java.util.List;
 
 public interface AdminService {
-    List<AdminInfo> findAllAdmin();
+    List<AdminInfo> findAllAdmin(String adminname);
     AdminInfo findAdminBYID(Integer adminid);
 
 
