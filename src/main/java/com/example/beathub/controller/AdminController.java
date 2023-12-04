@@ -2,6 +2,7 @@ package com.example.beathub.controller;
 import com.example.beathub.entity.AdminInfo;
 import com.example.beathub.entity.UserInfo;
 import com.example.beathub.service.AdminService;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,6 +14,11 @@ import java.util.List;
 public class AdminController {
     @Autowired
     private AdminService service;
+    @GetMapping("/pages")
+    public PageInfo<AdminInfo> getPagesAdmin(Integer pageNum, Integer pageSize, String adminname){
+        PageInfo<AdminInfo> pageInfo = service.findAdminPages(pageNum,pageSize,adminname);
+        return pageInfo;
+    }
     @GetMapping("list")
     public List<AdminInfo> findalladmin(String adminname){
         return service.findAllAdmin(adminname);
