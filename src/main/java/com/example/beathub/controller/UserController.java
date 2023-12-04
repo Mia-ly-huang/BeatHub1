@@ -4,12 +4,18 @@ import com.example.beathub.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("user")
 @CrossOrigin
 public class UserController {
     @Autowired
     private UserService service;
+    @GetMapping("list")
+    public List<UserInfo> findAllUser(String uname){
+        return service.findAllUser(uname);
+    }
     /**
      * 修改学生信息： http://localhost:8080/stu/update post请求
      * @param userInfo

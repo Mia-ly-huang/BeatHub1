@@ -13,8 +13,8 @@ public class AdminServiceImpl implements AdminService{
     private AdminMapper mapper;
 
     @Override
-    public List<AdminInfo> findAllAdmin() {
-        List<AdminInfo> allAdmin= mapper.findAllAdmin();
+    public List<AdminInfo> findAllAdmin(String adminname) {
+        List<AdminInfo> allAdmin= mapper.findAllAdmin(adminname);
         return allAdmin;
     }
 

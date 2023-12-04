@@ -7,11 +7,10 @@ public class voUserWorkLike {
     private Integer likeid;
     private Integer workid;
     private Integer uid;
-    private Timestamp create_date;
+    private Date create_date;
     private String uname;
     private boolean usex;
     private String uinterest;
-    private Date udate;
     private String phone;
 
     private String workname;

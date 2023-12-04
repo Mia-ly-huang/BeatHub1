@@ -2,7 +2,14 @@ package com.example.beathub.entity;
 
 import lombok.Data;
 
+import java.util.*;
+
 @Data
 
-public class CollectInfo {
+public class CollectInfo{
+    private Integer collectid;
+    private Date create_date;
+    private Integer workid;
+    private Integer uid;
+
 }

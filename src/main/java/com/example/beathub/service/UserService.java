@@ -5,9 +5,9 @@ import com.example.beathub.entity.UserInfo;
 import java.util.List;
 
 public interface UserService {
-    List<UserInfo> findAllUser();
-    UserInfo findUserBYID(Integer stuid);
-    Integer deleteBYID(Integer stuid);
+    List<UserInfo> findAllUser(String unamer);
+    UserInfo findUserBYID(Integer uid);
+    Integer deleteBYID(Integer uid);
     Integer updateUser(UserInfo user);
 
 }
