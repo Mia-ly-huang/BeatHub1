@@ -12,13 +12,9 @@ public class UserServiceImpl implements UserService{
     @Autowired
     private  UserMapper mapper;
 
-    public UserServiceImpl(UserMapper mapper) {
-        this.mapper = mapper;
-    }
-
     @Override
-    public List<UserInfo> findAllUser() {
-        List<UserInfo> allUser= mapper.findAllUser();
+    public List<UserInfo> findAllUser(String uname) {
+        List<UserInfo> allUser= mapper.findAllUser(uname);
         return allUser;
     }
 
