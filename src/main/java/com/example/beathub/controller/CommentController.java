@@ -1,10 +1,12 @@
 package com.example.beathub.controller;
 
+import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.service.CommentService;
+import com.example.beathub.vo.voUserWorkComment;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("comment")
@@ -12,4 +14,20 @@ import org.springframework.web.bind.annotation.RestController;
 public class CommentController {
     @Autowired
     private CommentService service;
+
+    /**
+     *
+     * 返回所有评论信息 http://localhost:8080/comment/list
+     */
+//    @GetMapping("list")
+//    public List<CommentInfo> findAllComment(){
+//        return service.findAllComment();
+//    }
+    @GetMapping("list")
+    public List<voUserWorkComment> findCommentByUname(String uname){
+        return service.findCommentByUname(uname);
+    }
+
+    @GetMapping("/del/{id}")
+    public Integer deleteById(@PathVariable("id") Integer cmid){return  service.deleteById(cmid);}
 }

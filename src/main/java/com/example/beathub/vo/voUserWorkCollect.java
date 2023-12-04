@@ -1,0 +1,23 @@
+package com.example.beathub.vo;
+
+import lombok.Data;
+
+import java.util.Date;
+
+@Data
+public class voUserWorkCollect {
+    private Integer collectid;
+    private Integer workid;
+    private String workname;
+    private String introduction;
+    private String worksort;
+    private String state;
+    private String work;
+    private String cover;
+    private Date create_date;
+    private Integer uid;
+    private String uname;
+    private String phone;
+
+}
+
