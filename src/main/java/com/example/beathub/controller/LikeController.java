@@ -2,6 +2,7 @@ package com.example.beathub.controller;
 
 import com.example.beathub.service.LikeService;
 import com.example.beathub.vo.voUserWorkLike;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,6 +14,15 @@ import java.util.List;
 public class LikeController {
     @Autowired
     private LikeService service;
+
+
+    @GetMapping("/pages")
+    public PageInfo<voUserWorkLike> getPagesLike(Integer pageNum,Integer pageSize,String workname){
+        PageInfo<voUserWorkLike> pageInfo = service.findLikePages(pageNum,pageSize,workname);
+        return pageInfo;
+    }
+
+
     @GetMapping("/videolike")
     public List<voUserWorkLike> findVideoLike(){
         return service.findvideoLike();

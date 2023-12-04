@@ -2,6 +2,8 @@ package com.example.beathub.service;
 
 import com.example.beathub.mapper.LikeMapper;
 import com.example.beathub.vo.voUserWorkLike;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +22,14 @@ public class LikeServiceImpl implements LikeService{
     public List<voUserWorkLike> findAllLike() {
         List<voUserWorkLike> allLike = mapper.findAllLike();
         return allLike;
+    }
+
+    @Override
+    public PageInfo<voUserWorkLike> findLikePages(Integer pageNum, Integer pageSize,String workname) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<voUserWorkLike> lists = mapper.findLikeByName(workname);
+        PageInfo<voUserWorkLike> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
     }
 
     @Override
