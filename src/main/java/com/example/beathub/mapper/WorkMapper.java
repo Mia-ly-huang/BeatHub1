@@ -10,32 +10,30 @@ import org.apache.ibatis.annotations.Update;
 
 @Mapper
 public interface WorkMapper {
-    @Select("select * from workinfo where workid=#{workid}")
-    WorkInfo findworkBYID(Integer workid);
-    @Select("select work.*,user.uname from work_info work join user_info user on work.uid = user.uid order by work.create_date desc")
-    List<voWorkUser> findAllWorkAndUser();
-    @Select("select work.*,user.uname from work_info work \n" +
-            "join user_info user on work.uid = user.uid \n" +
-            "where work.worksort like '%${'专栏'}%'\n" +
-            "order by work.create_date desc;")
-    List<voWorkUser> findWorkBYworksort1(@Param("worksort") String worksort);
-    @Select("select work.*,user.uname from work_info work \n" +
-            "join user_info user on work.uid = user.uid \n" +
-            "where work.worksort like '%${'视频'}%'\n" +
-            "order by work.create_date desc;")
-    List<voWorkUser> findWorkBYworksort2(@Param("worksort") String worksort);
-    @Select("select work.*,user.uname from work_info work \n" +
-            "join user_info user on work.uid = user.uid \n" +
-            "where work.worksort like '%${'乐曲'}%'\n" +
-            "order by work.create_date desc;")
-    List<voWorkUser> findWorkBYworksort3(@Param("worksort") String worksort);
-    @Select("select work.*,user.uname from work_info work \n" +
-            "join user_info user on work.uid = user.uid \n" +
-            "where work.worksort like '%${'乐谱'}%'\n" +
-            "order by work.create_date desc;")
-    List<voWorkUser> findWorkBYworksort4(@Param("worksort") String worksort);
+    @Select("select work.*,user.uname from workinfo work join userinfo user on work.uid = user.uid where work.workid=#{workid} order by work.create_date desc")
+    List<voWorkUser> findAllWorkAndUser(@Param("workid") Integer workid);
+    @Select("select work.*,user.uname from workinfo work\n" +
+            "            join userinfo user on work.uid = user.uid\n" +
+            "            where work.worksort like \"专栏\" and work.workname like '%${workname}%' \n" +
+            "            order by work.create_date desc")
+    List<voWorkUser> findWorkBYworksort1(@Param("worksort") String worksort,@Param("workname") String workname);
+    @Select("select work.workid,work.workname,work.create_date,state,user.uname from workinfo work \n" +
+            "join userinfo user on work.uid = user.uid \n" +
+            "where work.worksort = \"视频\" and work.workname like '%${workname}%'\n" +
+            "order by work.workid desc;")
+    List<voWorkUser> findWorkBYworksort2(@Param("worksort") String worksort,@Param("workname") String workname);
+    @Select("select work.*,user.uname from workinfo work \n" +
+            "join userinfo user on work.uid = user.uid \n" +
+            "where work.worksort like \"乐曲\" and work.workname like '%${workname}%'\n" +
+            "order by work.workid desc;")
+    List<voWorkUser> findWorkBYworksort3(@Param("worksort") String worksort,@Param("workname") String workname);
+    @Select("select work.*,user.uname from workinfo work \n" +
+            "join userinfo user on work.uid = user.uid \n" +
+            "where work.worksort like \"乐谱\" and work.workname like '%${workname}%'\n" +
+            "order by work.workid desc;")
+    List<voWorkUser> findWorkBYworksort4(@Param("worksort") String worksort,@Param("workname") String workname);
     @Delete("delete from workinfo where workid=#{workid}")
-    Integer deleteBYID(WorkInfo work);
+    Integer deleteBYID(Integer workid);
     @Update("update workinfo set workname=#{workname},introduction=#{introduction},worksort=#{worksort},work=#{work},cover=#{cover},state = #{state},creat_date=#{creat_date} where workid=#{workid}")
-    Integer updateWork(WorkInfo work);
+    Integer updateWork(WorkInfo workinfo);
 }

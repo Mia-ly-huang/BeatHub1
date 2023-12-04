@@ -12,7 +12,7 @@ public class WorkInfo {
     private String state;
     private String work;
     private String cover;
-    private Date creat_date;
+    private Date create_date;
     private Integer uid;
 
 }

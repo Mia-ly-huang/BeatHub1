@@ -1,7 +1,10 @@
 package com.example.beathub.vo;
 
-import java.util.Date;
+import lombok.Data;
 
+import java.sql.Timestamp;
+import java.util.Date;
+@Data
 public class voWorkUser {
     private Integer workid;
     private String workname;
@@ -10,7 +13,7 @@ public class voWorkUser {
     private String state;
     private String work;
     private String cover;
-    private Date creat_date;
+    private Date create_date;
     private Integer uid;
     private String uname;
 

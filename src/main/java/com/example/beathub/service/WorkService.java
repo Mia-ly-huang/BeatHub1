@@ -5,15 +5,12 @@ import com.example.beathub.vo.voWorkUser;
 
 
 public interface WorkService {
+    Integer deleteBYID(Integer workid);
+    Integer updateWork(WorkInfo workinfo);
+    List<voWorkUser> findAllWorkAndUser(Integer workid);
 
-    WorkInfo findworkBYID(Integer workid);
-    Integer deleteBYID(WorkInfo workid);
-    Integer updateWork(WorkInfo work);
-    List<voWorkUser> findAllWorkAndUser();
-
-    List<voWorkUser> findWorkBYworksort1(String worksort);
-    List<voWorkUser> findWorkBYworksort2(String worksort);
-    List<voWorkUser> findWorkBYworksort3(String worksort);
-    List<voWorkUser> findWorkBYworksort4(String worksort);
-
+    List<voWorkUser> findWorkBYworksort1(String worksort,String workname);
+    List<voWorkUser> findWorkBYworksort2(String worksort,String workname);
+    List<voWorkUser> findWorkBYworksort3(String worksort,String workname);
+    List<voWorkUser> findWorkBYworksort4(String worksort,String workname);
 }
