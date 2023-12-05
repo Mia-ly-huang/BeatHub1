@@ -46,5 +46,25 @@ public class CollectServiceImpl implements CollectService{
 
     }
 
+    @Override
+    public List<voUserWorkCollect> findvideoCollect() {
+        return mapper.findvideoCollect();
+    }
+
+    @Override
+    public List<voUserWorkCollect> findmusicCollect() {
+        return mapper.findmusicCollect();
+    }
+
+    @Override
+    public List<voUserWorkCollect> findtextCollect() {
+        return mapper.findtextCollect();
+    }
+
+    @Override
+    public List<voUserWorkCollect> findscoreCollect() {
+        return mapper.findscoreCollect();
+    }
+
 
 }

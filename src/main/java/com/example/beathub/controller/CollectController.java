@@ -18,6 +18,35 @@ public class CollectController {
     @Autowired
     private CollectService service;
 
+    /**
+     * 返回所有评论信息 http://localhost:8080/collect/scorecollect
+     */
+    @GetMapping("/scorecollect")
+    public List<voUserWorkCollect> findScoreCollect(){
+        return service.findscoreCollect();
+    }
+
+    /**
+     * 返回所有评论信息 http://localhost:8080/collect/textcollect
+     */
+    @GetMapping("/textcollect")
+    public List<voUserWorkCollect> findTextCollect(){
+        return service.findtextCollect();
+    }
+    /**
+     * 返回所有评论信息 http://localhost:8080/collect/musiccollect
+     */
+    @GetMapping("/musiccollect")
+    public List<voUserWorkCollect> findMusicCollect(){
+        return service.findmusicCollect();
+    }
+    /**
+     * 返回所有评论信息 http://localhost:8080/collect/videocollect
+     */
+    @GetMapping("/videocollect")
+    public List<voUserWorkCollect> findVideoCollect(){
+        return service.findvideoCollect();
+    }
     @GetMapping("/pages")
     public PageInfo<voUserWorkCollect> getPagesCollect(Integer pageNum, Integer pageSize, String workname){
         PageInfo<voUserWorkCollect> pageInfo = service.findCollectPages(pageNum,pageSize,workname);

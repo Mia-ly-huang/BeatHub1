@@ -19,4 +19,8 @@ public interface CollectService {
 
     //    pageNum：当前是第几页，pageSize：每一页展示多少条数据
     PageInfo<voUserWorkCollect> findCollectPages(Integer pageNum, Integer pageSize, String workname);
+    List<voUserWorkCollect> findvideoCollect();
+    List<voUserWorkCollect> findmusicCollect();
+    List<voUserWorkCollect> findtextCollect();
+    List<voUserWorkCollect> findscoreCollect();
 }

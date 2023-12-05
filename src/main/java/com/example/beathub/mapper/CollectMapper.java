@@ -34,4 +34,36 @@ public interface CollectMapper{
             "join userinfo U on C.uid = U.uid\n"+
             "where C.collectid= #{collectid} \n")
     List<voUserWorkCollect> findCollectById(Integer collectid);
+
+    @Select("SELECT W.workname, COUNT(C.collectid) AS videocount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN collectinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='视频'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,videocount DESC")
+    List<voUserWorkCollect> findvideoCollect();
+
+    @Select("SELECT W.workname, COUNT(C.collectid) AS musiccount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN collectinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='乐曲'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,musiccount DESC")
+    List<voUserWorkCollect> findmusicCollect();
+
+    @Select("SELECT W.workname, COUNT(C.collectid) AS textcount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN collectinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='专栏'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,textcount DESC")
+    List<voUserWorkCollect> findtextCollect();
+
+    @Select("SELECT W.workname, COUNT(C.collectid) AS scorecount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN collectinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='乐谱'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,scorecount DESC")
+    List<voUserWorkCollect> findscoreCollect();
 }
