@@ -47,7 +47,7 @@ public class CommentServiceImpl implements CommentService {
 
     @Override
     public List<voUserWorkComment> findvideoComment() {
-        return mapper.findvideoComment);
+        return mapper.findvideoComment();
     }
 
 }

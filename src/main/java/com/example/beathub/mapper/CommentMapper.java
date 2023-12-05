@@ -2,6 +2,7 @@ package com.example.beathub.mapper;
 
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
+import com.example.beathub.vo.voUserWorkLike;
 import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import com.example.beathub.entity.CommentInfo;
@@ -36,5 +37,13 @@ public interface CommentMapper {
             "where C.cmid= #{cmid} \n")
     List<voUserWorkComment> findCommentById(Integer cmid);
 
-    List<voUserWorkComment> findCommentByName(String workname);
+    List<voUserWorkComment> findCommentByName(String uname);
+    @Select("SELECT W.workname, COUNT(C.cmid) AS videocount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN commentinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='视频'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,videocount DESC"
+    )
+    List<voUserWorkComment> findvideoComment();
 }
