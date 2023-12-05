@@ -2,6 +2,7 @@ package com.example.beathub.service;
 
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
+import com.github.pagehelper.PageInfo;
 
 import java.util.List;
 
@@ -11,4 +12,7 @@ public interface CommentService {
     Integer deleteById(Integer cmid);
 
     List<voUserWorkComment> findCommentById(Integer cmid);
+
+
+    PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String workname);
 }
