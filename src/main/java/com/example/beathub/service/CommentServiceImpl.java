@@ -2,6 +2,7 @@ package com.example.beathub.service;
 
 import com.example.beathub.mapper.CommentMapper;
 import com.example.beathub.vo.voUserWorkComment;
+import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,10 +38,16 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String workname) {
+    public PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String uname) {
         PageHelper.startPage(pageNum, pageSize);
-        List<voUserWorkComment> lists = mapper.findCommentByName(workname);
+        List<voUserWorkComment> lists = mapper.findCommentByUname(uname);
         PageInfo<voUserWorkComment> pageInfo = new PageInfo<>(lists);
         return pageInfo;
     }
+
+    @Override
+    public List<voUserWorkComment> findvideoComment() {
+        return mapper.findvideoComment);
+    }
+
 }
