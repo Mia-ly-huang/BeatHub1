@@ -15,14 +15,48 @@ public class LikeController {
     @Autowired
     private LikeService service;
 
-
+    /**
+     * 分页功能
+     * @param pageNum
+     * @param pageSize
+     * @param workname
+     * @return
+     */
     @GetMapping("/pages")
     public PageInfo<voUserWorkLike> getPagesLike(Integer pageNum,Integer pageSize,String workname){
         PageInfo<voUserWorkLike> pageInfo = service.findLikePages(pageNum,pageSize,workname);
         return pageInfo;
     }
+    /**
+     * 专栏点赞排名 http://localhost:8080/like/textlike
+     * @return
+     */
+    @GetMapping("/textlike")
+    public List<voUserWorkLike> findTextLike(){
+        return service.findtextLike();
+    }
+    /**
+     * 乐谱点赞排名 http://localhost:8080/like/scorelike
+     * @return
+     */
+    @GetMapping("/scorelike")
+    public List<voUserWorkLike> findScoreLike(){
+        return service.findscoreLike();
+    }
 
+    /**
+     * 乐曲点赞排名 http://localhost:8080/like/musiclike
+     * @return
+     */
+    @GetMapping("/musiclike")
+    public List<voUserWorkLike> findMusicLike(){
+        return service.findmusicLike();
+    }
 
+    /**
+     * 视频点赞排名 http://localhost:8080/like/videolike
+     * @return
+     */
     @GetMapping("/videolike")
     public List<voUserWorkLike> findVideoLike(){
         return service.findvideoLike();

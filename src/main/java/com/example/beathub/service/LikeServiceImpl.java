@@ -19,6 +19,21 @@ public class LikeServiceImpl implements LikeService{
     }
 
     @Override
+    public List<voUserWorkLike> findmusicLike() {
+        return mapper.findmusicLike();
+    }
+
+    @Override
+    public List<voUserWorkLike> findscoreLike() {
+        return mapper.findscoreLike();
+    }
+
+    @Override
+    public List<voUserWorkLike> findtextLike() {
+        return mapper.findtextLike();
+    }
+
+    @Override
     public List<voUserWorkLike> findAllLike() {
         List<voUserWorkLike> allLike = mapper.findAllLike();
         return allLike;

@@ -12,4 +12,9 @@ public interface LikeService {
     List<voUserWorkLike> findLikeByName(String workname);
     Integer deleteBylikeid(Integer likeid);
     List<voUserWorkLike> findvideoLike();
+    List<voUserWorkLike> findmusicLike();
+    List<voUserWorkLike> findscoreLike();
+    List<voUserWorkLike> findtextLike();
+
+
 }
