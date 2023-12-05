@@ -13,7 +13,27 @@ public class CheckServiceImpl implements CheckService{
     private CheckMapper mapper;
 
     @Override
-    public List<voWorkUser> findAllWork(String worksort) {
-        return mapper.findAllWork(worksort);
+    public List<voWorkUser> findAllVideo() {
+        return mapper.findAllVideo();
+    }
+
+    @Override
+    public List<voWorkUser> findAllScore() {
+        return mapper.findAllScore();
+    }
+
+    @Override
+    public List<voWorkUser> findAllMusic() {
+        return mapper.findAllMusic();
+    }
+
+    @Override
+    public List<voWorkUser> findAllText() {
+        return mapper.findAllText();
+    }
+
+    @Override
+    public Integer updateVideo(Integer workid) {
+        return mapper.updateVideo(workid);
     }
 }
