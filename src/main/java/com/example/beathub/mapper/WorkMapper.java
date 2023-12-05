@@ -23,17 +23,17 @@ public interface WorkMapper {
     @Select("select work.workid,work.workname,work.create_date,state,user.uname from workinfo work \n" +
             "join userinfo user on work.uid = user.uid \n" +
             "where work.worksort = \"视频\" and work.workname like '%${workname}%'\n" +
-            "order by work.workid desc;")
+            "order by work.workid desc")
     List<voWorkUser> findWorkBYworksort2(@Param("worksort") String worksort,@Param("workname") String workname);
     @Select("select work.*,user.uname from workinfo work \n" +
             "join userinfo user on work.uid = user.uid \n" +
             "where work.worksort like \"乐曲\" and work.workname like '%${workname}%'\n" +
-            "order by work.workid desc;")
+            "order by work.workid desc")
     List<voWorkUser> findWorkBYworksort3(@Param("worksort") String worksort,@Param("workname") String workname);
     @Select("select work.*,user.uname from workinfo work \n" +
             "join userinfo user on work.uid = user.uid \n" +
             "where work.worksort like \"乐谱\" and work.workname like '%${workname}%'\n" +
-            "order by work.workid desc;")
+            "order by work.workid desc")
     List<voWorkUser> findWorkBYworksort4(@Param("worksort") String worksort,@Param("workname") String workname);
     @Delete("delete from workinfo where workid=#{workid}")
     Integer deleteBYID(Integer workid);

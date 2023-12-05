@@ -1,6 +1,8 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.WorkService;
+import com.example.beathub.vo.voUserWorkLike;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.example.beathub.vo.voWorkUser;
@@ -14,6 +16,64 @@ import java.util.List;
 public class WorkController {
     @Autowired
     private WorkService service;
+
+    /**
+     * 专栏分页
+     * @param pageNum
+     * @param pageSize
+     * @param state
+     * @param workname
+     * @return
+     */
+    @GetMapping("/textpages")
+    public PageInfo<voWorkUser> getTextPages(Integer pageNum, Integer pageSize,String workname,String state){
+        PageInfo<voWorkUser> pageInfo = service.findTextPages(pageNum,pageSize,workname,state);
+        return pageInfo;
+    }
+
+    /**
+     * 视频分页
+     * @param pageNum
+     * @param pageSize
+     * @param worksort
+     * @param workname
+     * @return
+     */
+    @GetMapping("/videopages")
+    public PageInfo<voWorkUser> getVideoPages(Integer pageNum, Integer pageSize,String worksort,String workname){
+        PageInfo<voWorkUser> pageInfo = service.findVideoPages(pageNum,pageSize,worksort,workname);
+        return pageInfo;
+    }
+
+    /**
+     * 乐曲分页
+     * @param pageNum
+     * @param pageSize
+     * @param worksort
+     * @param workname
+     * @return
+     */
+    @GetMapping("/musicpages")
+    public PageInfo<voWorkUser> getMusicPages(Integer pageNum, Integer pageSize,String worksort,String workname){
+        PageInfo<voWorkUser> pageInfo = service.findMusicPages(pageNum,pageSize,worksort,workname);
+        return pageInfo;
+    }
+
+
+    /**
+     * 乐谱分页
+     * @param pageNum
+     * @param pageSize
+     * @param worksort
+     * @param workname
+     * @return
+     */
+    @GetMapping("/scorepages")
+    public PageInfo<voWorkUser> getScorePages(Integer pageNum, Integer pageSize,String worksort,String workname){
+        PageInfo<voWorkUser> pageInfo = service.findScorePages(pageNum,pageSize,worksort,workname);
+        return pageInfo;
+    }
+
     /**
      *返回所有专栏作品信息 http://localhost:8080/work/list1?workname=s&state=a
      * @return

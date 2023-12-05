@@ -1,10 +1,20 @@
 package com.example.beathub.service;
 import com.example.beathub.entity.WorkInfo;
 import java.util.List;
+
+import com.example.beathub.vo.voUserWorkLike;
 import com.example.beathub.vo.voWorkUser;
+import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 
 
 public interface WorkService {
+    PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String worksort,String workname);
+    PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String worksort,String workname);
+    PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String worksort,String workname);
+    PageInfo<voWorkUser> findTextPages(Integer pageNum, Integer pageSize, String workname,String state);
+
+
     Integer deleteBYID(Integer workid);
     Integer updateWork(WorkInfo work);
     List<voWorkUser> findAllWorkAndUser(Integer workid);

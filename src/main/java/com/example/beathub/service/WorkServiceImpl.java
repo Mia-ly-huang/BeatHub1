@@ -3,6 +3,9 @@ import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 import com.example.beathub.vo.voWorkUser;
 import com.example.beathub.mapper.WorkMapper;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 @Service
@@ -10,7 +13,47 @@ public class WorkServiceImpl implements WorkService{
     @Autowired
     private WorkMapper mapper;
 
-        @Override
+    /**
+     * 视频分页
+     * @param pageNum
+     * @param pageSize
+     * @param worksort
+     * @param workname
+     * @return
+     */
+    @Override
+    public PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<voWorkUser> lists = mapper.findWorkBYworksort2(worksort,workname);
+        PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
+    }
+
+    @Override
+    public PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<voWorkUser> lists = mapper.findWorkBYworksort3(worksort,workname);
+        PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
+    }
+
+    @Override
+    public PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<voWorkUser> lists = mapper.findWorkBYworksort4(worksort,workname);
+        PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
+    }
+
+    @Override
+    public PageInfo<voWorkUser> findTextPages(Integer pageNum, Integer pageSize, String workname, String state) {
+        PageHelper.startPage(pageNum,pageSize);
+        List<voWorkUser> lists = mapper.findWorkBYworksort1(workname,state);
+        PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
+    }
+
+    @Override
         public Integer deleteBYID(Integer workid) {
             return mapper.deleteBYID(workid);
         }
