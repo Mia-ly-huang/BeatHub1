@@ -22,9 +22,12 @@ public class WorkServiceImpl implements WorkService{
          return mapper.findAllWorkAndUser(workid);
     }
     @Override
-    public List<voWorkUser> findWorkBYworksort1(String worksort,String workname,String uname,String state) {
-        return mapper.findWorkBYworksort1(worksort,workname,uname,state);
+    public List<voWorkUser> findWorkBYworksort1(String workname,String state) {
+        return mapper.findWorkBYworksort1(workname,state);
     }
+
+
+
     @Override
     public List<voWorkUser> findWorkBYworksort2(String worksort,String workname) {
         return mapper.findWorkBYworksort2(worksort,workname);

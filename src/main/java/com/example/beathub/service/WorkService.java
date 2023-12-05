@@ -9,7 +9,7 @@ public interface WorkService {
     Integer updateWork(WorkInfo work);
     List<voWorkUser> findAllWorkAndUser(Integer workid);
 
-    List<voWorkUser> findWorkBYworksort1(String worksort,String workname,String uname,String state);
+    List<voWorkUser> findWorkBYworksort1(String workname,String state);
     List<voWorkUser> findWorkBYworksort2(String worksort,String workname);
     List<voWorkUser> findWorkBYworksort3(String worksort,String workname);
     List<voWorkUser> findWorkBYworksort4(String worksort,String workname);
