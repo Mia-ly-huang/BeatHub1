@@ -1,15 +1,16 @@
 package com.example.beathub.service;
 
 import com.example.beathub.mapper.CommentMapper;
-import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
+import com.github.pagehelper.PageHelper;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
-public class CommentServiceImpl implements CommentService{
+public class CommentServiceImpl implements CommentService {
 
     @Autowired
     private CommentMapper mapper;
@@ -34,5 +35,12 @@ public class CommentServiceImpl implements CommentService{
     public List<voUserWorkComment> findCommentById(Integer cmid) {
         return mapper.findCommentById(cmid);
     }
-}
 
+    @Override
+    public PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String workname) {
+        PageHelper.startPage(pageNum, pageSize);
+        List<voUserWorkComment> lists = mapper.findCommentByName(workname);
+        PageInfo<voUserWorkComment> pageInfo = new PageInfo<>(lists);
+        return pageInfo;
+    }
+}

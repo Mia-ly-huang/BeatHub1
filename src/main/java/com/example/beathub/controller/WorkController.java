@@ -15,14 +15,18 @@ public class WorkController {
     @Autowired
     private WorkService service;
     /**
-     *返回所有专栏作品信息 http://localhost:8080/work/list1/{workname}
+     *返回所有专栏作品信息 http://localhost:8080/work/list1?workname=s&state=a
+     * @return
      */
     @GetMapping("/list1")
-    public List<voWorkUser> getAllWork1(String worksort ,String workname){
+    public List<voWorkUser> getAllWork1(String workname,String state){
         List<voWorkUser> infoList1 = new ArrayList<>();
-        infoList1 = service.findWorkBYworksort1(worksort,workname);
+        infoList1 = service.findWorkBYworksort1(workname,state);
         return infoList1;
     }
+
+
+
     @GetMapping("/list2")
     public List<voWorkUser> getAllWork2(String worksort,String workname){
         List<voWorkUser> infoList2 = new ArrayList<>();

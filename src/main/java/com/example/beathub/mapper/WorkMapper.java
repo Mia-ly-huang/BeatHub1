@@ -17,9 +17,9 @@ public interface WorkMapper {
     List<voWorkUser> findAllWorkAndUser(@Param("workid") Integer workid);
     @Select("select work.*,user.uname from workinfo work\n" +
             "            join userinfo user on work.uid = user.uid\n" +
-            "            where work.worksort like \"专栏\" and work.workname like '%${workname}%' \n" +
+            "            where work.worksort = \"专栏\" and work.workname like '%${workname}%' and work.state like '%${state}%' \n" +
             "            order by work.create_date desc")
-    List<voWorkUser> findWorkBYworksort1(@Param("worksort") String worksort,@Param("workname") String workname);
+    List<voWorkUser> findWorkBYworksort1(@Param("workname") String workname,@Param("state") String state);
     @Select("select work.workid,work.workname,work.create_date,state,user.uname from workinfo work \n" +
             "join userinfo user on work.uid = user.uid \n" +
             "where work.worksort = \"视频\" and work.workname like '%${workname}%'\n" +
@@ -37,6 +37,6 @@ public interface WorkMapper {
     List<voWorkUser> findWorkBYworksort4(@Param("worksort") String worksort,@Param("workname") String workname);
     @Delete("delete from workinfo where workid=#{workid}")
     Integer deleteBYID(Integer workid);
-    @Update("update workinfo set workid=#{workid},workname=#{workname},introduction=#{introduction},worksort=#{worksort},work=#{work},cover=#{cover},state = #{state},creat_date=#{creat_date} ,uid=#{uid}where workid=#{workid}")
+    @Update("update WorkInfo set workid=#{workid},workname=#{workname},introduction=#{introduction},worksort=#{worksort},work=#{work},cover=#{cover},state = #{state},create_date=#{create_date} where workid=#{workid}")
     Integer updateWork(WorkInfo work);
 }

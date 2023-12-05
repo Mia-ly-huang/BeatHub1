@@ -2,8 +2,10 @@ package com.example.beathub.controller;
 
 import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.service.CommentService;
+import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import com.example.beathub.vo.voWorkUser;
+import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,7 +17,11 @@ import java.util.List;
 public class CommentController {
     @Autowired
     private CommentService service;
-
+    @GetMapping("/pages")
+    public PageInfo<voUserWorkComment> getPagesComment(Integer pageNum, Integer pageSize, String workname){
+        PageInfo<voUserWorkComment> pageInfo = service.findCommentPages(pageNum,pageSize,workname);
+        return pageInfo;
+    }
     /**
      * 返回所有评论信息 http://localhost:8080/comment/list
      */

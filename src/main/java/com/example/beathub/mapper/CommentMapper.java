@@ -35,4 +35,6 @@ public interface CommentMapper {
             "join userinfo U on C.uid = U.uid\n"+
             "where C.cmid= #{cmid} \n")
     List<voUserWorkComment> findCommentById(Integer cmid);
+
+    List<voUserWorkComment> findCommentByName(String workname);
 }
