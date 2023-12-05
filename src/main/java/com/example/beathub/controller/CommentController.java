@@ -24,11 +24,32 @@ public class CommentController {
         return pageInfo;
     }
     /**
+     * 返回所有评论信息 http://localhost:8080/comment/scorecomment
+     */
+    @GetMapping("/scorecomment")
+    public List<voUserWorkComment> findScoreComment(){
+        return service.findscoreComment();
+    }
+    /**
+     * 返回所有评论信息 http://localhost:8080/comment/textcomment
+     */
+    @GetMapping("/textcomment")
+    public List<voUserWorkComment> findTextComment(){
+        return service.findtextComment();
+    }
+    /**
      * 返回所有评论信息 http://localhost:8080/comment/videocomment
      */
     @GetMapping("/videocomment")
     public List<voUserWorkComment> findVideoComment(){
         return service.findvideoComment();
+    }
+    /**
+     * 返回所有评论信息 http://localhost:8080/comment/musiccomment
+     */
+    @GetMapping("/musiccomment")
+    public List<voUserWorkComment> findMusicComment(){
+        return service.findmusicComment();
     }
     /**
      * 返回所有评论信息 http://localhost:8080/comment/list

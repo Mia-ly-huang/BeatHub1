@@ -46,4 +46,31 @@ public interface CommentMapper {
             "ORDER BY W.worksort,videocount DESC"
     )
     List<voUserWorkComment> findvideoComment();
+    @Select("SELECT W.workname, COUNT(C.cmid) AS musiccount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN commentinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='乐曲'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,musiccount DESC"
+    )
+    List<voUserWorkComment> findmusicComment();
+
+
+    @Select("SELECT W.workname, COUNT(C.cmid) AS textcount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN commentinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='专栏'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,textcount DESC"
+    )
+    List<voUserWorkComment> findtextComment();
+
+    @Select("SELECT W.workname, COUNT(C.cmid) AS scorecount\n"+
+            "FROM workinfo W\n"+
+            "LEFT JOIN commentinfo C ON W.WorkID = C.WorkID\n"+
+            "WHERE W.worksort='乐谱'\n"+
+            "GROUP BY W.worksort, W.workname, W.workid\n"+
+            "ORDER BY W.worksort,scorecount DESC"
+    )
+    List<voUserWorkComment> findscoreComment();
 }

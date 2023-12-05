@@ -19,7 +19,7 @@ public class voUserWorkCollect {
     private String uname;
     private String phone;
     private Integer videocount;
-    private Integer commentcount;
+    private Integer scorecount;
     private Integer textcount;
     private Integer musiccount;
 

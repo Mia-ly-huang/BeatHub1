@@ -2,7 +2,6 @@ package com.example.beathub.service;
 
 import com.example.beathub.mapper.CommentMapper;
 import com.example.beathub.vo.voUserWorkComment;
-import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +47,21 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public List<voUserWorkComment> findvideoComment() {
         return mapper.findvideoComment();
+    }
+
+    @Override
+    public List<voUserWorkComment> findmusicComment() {
+        return mapper.findmusicComment();
+    }
+
+    @Override
+    public List<voUserWorkComment> findtextComment() {
+        return mapper.findtextComment();
+    }
+
+    @Override
+    public List<voUserWorkComment> findscoreComment() {
+        return mapper.findscoreComment();
     }
 
 }

@@ -18,4 +18,11 @@ public interface CommentService {
     PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String uname);
 
     List<voUserWorkComment> findvideoComment();
+
+
+    List<voUserWorkComment> findmusicComment();
+
+    List<voUserWorkComment> findtextComment();
+
+    List<voUserWorkComment>findscoreComment();
 }
