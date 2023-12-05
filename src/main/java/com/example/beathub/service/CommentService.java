@@ -2,6 +2,7 @@ package com.example.beathub.service;
 
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
+import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageInfo;
 
 import java.util.List;
@@ -14,5 +15,7 @@ public interface CommentService {
     List<voUserWorkComment> findCommentById(Integer cmid);
 
 
-    PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String workname);
+    PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String uname);
+
+    List<voUserWorkComment> findvideoComment();
 }

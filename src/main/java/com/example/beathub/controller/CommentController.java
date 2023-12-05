@@ -18,8 +18,8 @@ public class CommentController {
     @Autowired
     private CommentService service;
     @GetMapping("/pages")
-    public PageInfo<voUserWorkComment> getPagesComment(Integer pageNum, Integer pageSize, String workname){
-        PageInfo<voUserWorkComment> pageInfo = service.findCommentPages(pageNum,pageSize,workname);
+    public PageInfo<voUserWorkComment> getPagesComment(Integer pageNum, Integer pageSize, String uname){
+        PageInfo<voUserWorkComment> pageInfo = service.findCommentPages(pageNum,pageSize,uname);
         return pageInfo;
     }
     /**
