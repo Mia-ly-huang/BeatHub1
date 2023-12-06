@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.mapper.CheckMapper;
 import com.example.beathub.vo.voWorkUser;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -33,7 +34,11 @@ public class CheckServiceImpl implements CheckService{
     }
 
     @Override
-    public Integer updateVideo(Integer workid) {
-        return mapper.updateVideo(workid);
+    public Integer updateWork(WorkInfo work) {
+        return mapper.updateWork(work);
+    }
+    @Override
+    public WorkInfo getAllWork(Integer workid) {
+        return mapper.getAllWork(workid);
     }
 }

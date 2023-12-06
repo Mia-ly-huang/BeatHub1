@@ -1,5 +1,6 @@
 package com.example.beathub.controller;
 
+import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.CheckService;
 import com.example.beathub.vo.voWorkUser;
 import org.apache.ibatis.annotations.Update;
@@ -38,5 +39,16 @@ public class CheckController {
      * 修改审核作品审核信息：http://localhost:8080/check/pass
      * */
     @PostMapping("/pass")
-    public Integer updateVideo(Integer workid){return service.updateVideo(workid);}
+    public Integer updateWork(@RequestBody WorkInfo work){
+        return service.updateWork(work);
+    }
+
+    /**根据主键编号查询作品信息：http://localhost:8080/check/get/#{workid}
+     * @param workid
+     * @return
+     */
+    @GetMapping("/get/{workid}")
+    public WorkInfo getAllWork(@PathVariable("workid") Integer workid){//path地址中的id参数传给workid
+        return service.getAllWork(workid);
+    }
 }
