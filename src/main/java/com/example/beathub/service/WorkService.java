@@ -9,9 +9,9 @@ import org.apache.ibatis.annotations.Param;
 
 
 public interface WorkService {
-    PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String worksort,String workname);
-    PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String worksort,String workname);
-    PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String worksort,String workname);
+    PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String workname,String state);
+    PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String workname,String state);
+    PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String workname,String state);
     PageInfo<voWorkUser> findTextPages(Integer pageNum, Integer pageSize, String workname,String state);
 
 
@@ -20,7 +20,13 @@ public interface WorkService {
     List<voWorkUser> findAllWorkAndUser(Integer workid);
 
     List<voWorkUser> findWorkBYworksort1(String workname,String state);
-    List<voWorkUser> findWorkBYworksort2(String worksort,String workname);
-    List<voWorkUser> findWorkBYworksort3(String worksort,String workname);
-    List<voWorkUser> findWorkBYworksort4(String worksort,String workname);
+    List<voWorkUser> findWorkBYworksort2(String workname,String state);
+    List<voWorkUser> findWorkBYworksort3(String workname,String state);
+    List<voWorkUser> findWorkBYworksort4(String workname,String state);
+    List<WorkInfo> findDateCount();
+    List<WorkInfo> findSortCount();
+    List<WorkInfo> findVedioCount();
+    List<WorkInfo> findTextCount();
+    List<WorkInfo> findScoreCount();
+    List<WorkInfo> findMusicCount();
 }
