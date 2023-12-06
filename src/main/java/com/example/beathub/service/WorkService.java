@@ -9,9 +9,9 @@ import org.apache.ibatis.annotations.Param;
 
 
 public interface WorkService {
-    PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String worksort,String workname);
-    PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String worksort,String workname);
-    PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String worksort,String workname);
+    PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String workname,String state);
+    PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String workname,String state);
+    PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String workname,String state);
     PageInfo<voWorkUser> findTextPages(Integer pageNum, Integer pageSize, String workname,String state);
 
 

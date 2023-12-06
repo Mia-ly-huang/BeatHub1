@@ -17,30 +17,30 @@ public class WorkServiceImpl implements WorkService{
      * 视频分页
      * @param pageNum
      * @param pageSize
-     * @param worksort
+     * @param state
      * @param workname
      * @return
      */
     @Override
-    public PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+    public PageInfo<voWorkUser> findVideoPages(Integer pageNum, Integer pageSize, String workname,String state) {
         PageHelper.startPage(pageNum,pageSize);
-        List<voWorkUser> lists = mapper.findWorkBYworksort2(worksort,workname);
+        List<voWorkUser> lists = mapper.findWorkBYworksort2( workname,state);
         PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
         return pageInfo;
     }
 
     @Override
-    public PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+    public PageInfo<voWorkUser> findMusicPages(Integer pageNum, Integer pageSize, String workname,String state) {
         PageHelper.startPage(pageNum,pageSize);
-        List<voWorkUser> lists = mapper.findWorkBYworksort3(worksort,workname);
+        List<voWorkUser> lists = mapper.findWorkBYworksort3( workname,state);
         PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
         return pageInfo;
     }
 
     @Override
-    public PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String worksort, String workname) {
+    public PageInfo<voWorkUser> findScorePages(Integer pageNum, Integer pageSize, String workname,String state) {
         PageHelper.startPage(pageNum,pageSize);
-        List<voWorkUser> lists = mapper.findWorkBYworksort4(worksort,workname);
+        List<voWorkUser> lists = mapper.findWorkBYworksort4( workname,state);
         PageInfo<voWorkUser> pageInfo = new PageInfo<>(lists);
         return pageInfo;
     }

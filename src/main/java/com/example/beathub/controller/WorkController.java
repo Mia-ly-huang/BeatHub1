@@ -35,13 +35,13 @@ public class WorkController {
      * 视频分页
      * @param pageNum
      * @param pageSize
-     * @param worksort
+     * @param state
      * @param workname
      * @return
      */
     @GetMapping("/videopages")
-    public PageInfo<voWorkUser> getVideoPages(Integer pageNum, Integer pageSize,String worksort,String workname){
-        PageInfo<voWorkUser> pageInfo = service.findVideoPages(pageNum,pageSize,worksort,workname);
+    public PageInfo<voWorkUser> getVideoPages(Integer pageNum, Integer pageSize,String workname,String state){
+        PageInfo<voWorkUser> pageInfo = service.findVideoPages(pageNum,pageSize,workname, state);
         return pageInfo;
     }
 
@@ -49,13 +49,13 @@ public class WorkController {
      * 乐曲分页
      * @param pageNum
      * @param pageSize
-     * @param worksort
+     * @param state
      * @param workname
      * @return
      */
     @GetMapping("/musicpages")
-    public PageInfo<voWorkUser> getMusicPages(Integer pageNum, Integer pageSize,String worksort,String workname){
-        PageInfo<voWorkUser> pageInfo = service.findMusicPages(pageNum,pageSize,worksort,workname);
+    public PageInfo<voWorkUser> getMusicPages(Integer pageNum, Integer pageSize,String workname,String state){
+        PageInfo<voWorkUser> pageInfo = service.findMusicPages(pageNum,pageSize, workname,state);
         return pageInfo;
     }
 
@@ -64,13 +64,13 @@ public class WorkController {
      * 乐谱分页
      * @param pageNum
      * @param pageSize
-     * @param worksort
+     * @param state
      * @param workname
      * @return
      */
     @GetMapping("/scorepages")
-    public PageInfo<voWorkUser> getScorePages(Integer pageNum, Integer pageSize,String worksort,String workname){
-        PageInfo<voWorkUser> pageInfo = service.findScorePages(pageNum,pageSize,worksort,workname);
+    public PageInfo<voWorkUser> getScorePages(Integer pageNum, Integer pageSize,String workname,String state){
+        PageInfo<voWorkUser> pageInfo = service.findScorePages(pageNum,pageSize, workname,state);
         return pageInfo;
     }
 
