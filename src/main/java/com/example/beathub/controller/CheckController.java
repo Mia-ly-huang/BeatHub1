@@ -15,7 +15,7 @@ public class CheckController {
     @Autowired
     private CheckService service;
     /**
-     * 返回所有选定分类作品信息 http://localhost:8080/check/#{worksort}
+     * 返回所有选定分类作品信息 http://localhost:8080/check
      */
     @GetMapping("/video")
     public List<voWorkUser> findAllVideo(){
