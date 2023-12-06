@@ -16,6 +16,11 @@ public class WorkInfo {
     private Integer uid;
     private Integer workcount;//时间戳和作品数
     private Integer worksortcount;//作品分类和数量
+    private Integer sortcount;
+    private Integer vediocount;
+    private Integer musiccount;
+    private Integer scorecount;
+    private Integer textcount;
 
 
 }

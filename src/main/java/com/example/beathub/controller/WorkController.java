@@ -145,7 +145,26 @@ public class WorkController {
     @GetMapping("/sortcount")
     public List<WorkInfo> findSortCount(){return service.findSortCount();
     }
-
+    /**视频计数信息：http://localhost:8080/work/vediocount  post请求
+     */
+    @GetMapping("/vediocount")
+    public List<WorkInfo> findVedioCount(){return service.findVedioCount();
+    }
+    /**专栏计数信息：http://localhost:8080/work/textcount  post请求
+     */
+    @GetMapping("/textcount")
+    public List<WorkInfo> findTextCount(){return service.findTextCount();
+    }
+    /**乐曲计数信息：http://localhost:8080/work/musiccount  post请求
+     */
+    @GetMapping("/musiccount")
+    public List<WorkInfo> findMusicCount(){return service.findMusicCount();
+    }
+    /**类别计数信息：http://localhost:8080/work/scorecount  post请求
+     */
+    @GetMapping("/scorecount")
+    public List<WorkInfo> findScoreCount(){return service.findScoreCount();
+    }
 }
 
 

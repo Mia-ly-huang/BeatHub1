@@ -25,4 +25,8 @@ public interface WorkService {
     List<voWorkUser> findWorkBYworksort4(String workname,String state);
     List<WorkInfo> findDateCount();
     List<WorkInfo> findSortCount();
+    List<WorkInfo> findVedioCount();
+    List<WorkInfo> findTextCount();
+    List<WorkInfo> findScoreCount();
+    List<WorkInfo> findMusicCount();
 }

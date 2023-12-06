@@ -91,4 +91,20 @@ public class WorkServiceImpl implements WorkService{
     public List<WorkInfo> findSortCount() {
         return  mapper.findSortCount();
     }
+    @Override
+    public List<WorkInfo> findVedioCount() {
+        return  mapper.findVedioCount();
+    }
+    @Override
+    public List<WorkInfo> findTextCount() {
+        return  mapper.findTextCount();
+    }
+    @Override
+    public List<WorkInfo> findScoreCount() {
+        return  mapper.findScoreCount();
+    }
+    @Override
+    public List<WorkInfo> findMusicCount() {
+        return  mapper.findMusicCount();
+    }
 }
