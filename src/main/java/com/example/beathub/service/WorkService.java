@@ -20,7 +20,9 @@ public interface WorkService {
     List<voWorkUser> findAllWorkAndUser(Integer workid);
 
     List<voWorkUser> findWorkBYworksort1(String workname,String state);
-    List<voWorkUser> findWorkBYworksort2(String worksort,String workname);
-    List<voWorkUser> findWorkBYworksort3(String worksort,String workname);
-    List<voWorkUser> findWorkBYworksort4(String worksort,String workname);
+    List<voWorkUser> findWorkBYworksort2(String workname,String state);
+    List<voWorkUser> findWorkBYworksort3(String workname,String state);
+    List<voWorkUser> findWorkBYworksort4(String workname,String state);
+    List<WorkInfo> findDateCount();
+    List<WorkInfo> findSortCount();
 }

@@ -72,15 +72,23 @@ public class WorkServiceImpl implements WorkService{
 
 
     @Override
-    public List<voWorkUser> findWorkBYworksort2(String worksort,String workname) {
-        return mapper.findWorkBYworksort2(worksort,workname);
+    public List<voWorkUser> findWorkBYworksort2(String workname,String state) {
+        return mapper.findWorkBYworksort2(workname,state);
     }
     @Override
-    public List<voWorkUser> findWorkBYworksort3(String worksort,String workname) {
-        return mapper.findWorkBYworksort3(worksort,workname);
+    public List<voWorkUser> findWorkBYworksort3(String workname,String state) {
+        return mapper.findWorkBYworksort3(workname,state);
     }
     @Override
-    public List<voWorkUser> findWorkBYworksort4(String worksort,String workname) {
-        return mapper.findWorkBYworksort4(worksort,workname);
+    public List<voWorkUser> findWorkBYworksort4(String workname,String state) {
+        return mapper.findWorkBYworksort4(workname,state);
+    }
+    @Override
+    public List<WorkInfo> findDateCount() {
+        return  mapper.findDateCount();
+    }
+    @Override
+    public List<WorkInfo> findSortCount() {
+        return  mapper.findSortCount();
     }
 }

@@ -88,21 +88,21 @@ public class WorkController {
 
 
     @GetMapping("/list2")
-    public List<voWorkUser> getAllWork2(String worksort,String workname){
+    public List<voWorkUser> getAllWork2(String workname,String state){
         List<voWorkUser> infoList2 = new ArrayList<>();
-        infoList2 = service.findWorkBYworksort2(worksort,workname);
+        infoList2 = service.findWorkBYworksort2(workname,state);
         return infoList2;
     }
     @GetMapping("/list3")
-    public List<voWorkUser> getAllWork3(String worksort,String workname){
+    public List<voWorkUser> getAllWork3(String workname,String state){
         List<voWorkUser> infoList3 = new ArrayList<>();
-        infoList3 = service.findWorkBYworksort3(worksort,workname);
+        infoList3 = service.findWorkBYworksort3(workname,state);
         return infoList3;
     }
     @GetMapping("/list4")
-    public List<voWorkUser> getAllWork4(String worksort,String workname){
+    public List<voWorkUser> getAllWork4(String workname,String state){
         List<voWorkUser> infoList4 = new ArrayList<>();
-        infoList4 = service.findWorkBYworksort4(worksort,workname);
+        infoList4 = service.findWorkBYworksort4(workname,state);
         return infoList4;
     }
 
@@ -134,6 +134,18 @@ public class WorkController {
     public Integer updateWork(@RequestBody WorkInfo work){
         return service.updateWork(work);
     }
+
+    /**日期计数信息：http://localhost:8080/work/datecount post请求
+     */
+    @GetMapping("/datecount")
+    public List<WorkInfo> findDateCount(){return service.findDateCount();
+    }
+    /**类别计数信息：http://localhost:8080/work/sortcount  post请求
+     */
+    @GetMapping("/sortcount")
+    public List<WorkInfo> findSortCount(){return service.findSortCount();
+    }
+
 }
 
 

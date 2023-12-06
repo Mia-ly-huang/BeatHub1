@@ -14,5 +14,8 @@ public class WorkInfo {
     private String cover;
     private Date create_date;
     private Integer uid;
+    private Integer workcount;//时间戳和作品数
+    private Integer worksortcount;//作品分类和数量
+
 
 }
