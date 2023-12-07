@@ -50,6 +50,12 @@
             <artifactId>pagehelper-spring-boot-starter</artifactId>
             <version>1.4.5</version>
         </dependency>
+        <!--https://mvnrepository.com/artifact/eu.bitwalker/UserAgentUtils-->
+        <dependency>
+            <groupId>eu.bitwalker</groupId>
+            <artifactId>UserAgentUtils</artifactId>
+            <version>1.21</version>
+        </dependency>
     </dependencies>
     <dependencyManagement>
         <dependencies>
