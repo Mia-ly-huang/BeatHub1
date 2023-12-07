@@ -23,4 +23,14 @@ public interface CheckMapper {
     Integer updateWork(WorkInfo work);
     @Select("select * from workinfo where workid=#{workid}")
     WorkInfo getAllWork(Integer workid);
+
+    @Select("select state, count(*) as statecount1 from workinfo  where state=\"审核通过\" order by create_date;")
+    List<WorkInfo> findpassCount();
+    @Select("select state,count(*) as statecount2 from workinfo  where state=\"审核不通过\" order by create_date;")
+    List<WorkInfo> findNopassCount();
+    @Select("select state,count(*) as statecount3 from workinfo  where state=\"未审核\" order by create_date;")
+    List<WorkInfo> findNocheckCount();
+    @Select("select count(*) as statecount4 from workinfo  where state like '%${'通'}%' order by create_date;")
+    List<WorkInfo> findcheckCount();
+
 }

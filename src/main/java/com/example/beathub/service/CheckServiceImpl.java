@@ -41,4 +41,17 @@ public class CheckServiceImpl implements CheckService{
     public WorkInfo getAllWork(Integer workid) {
         return mapper.getAllWork(workid);
     }
+    @Override
+    public List<WorkInfo> findpassCount() {return  mapper.findpassCount();
+    }
+    @Override
+    public List<WorkInfo> findNopassCount() {return  mapper.findNopassCount();
+    }
+    @Override
+    public List<WorkInfo> findcheckCount() {return  mapper.findcheckCount();
+    }
+    @Override
+    public List<WorkInfo> findNocheckCount() {return  mapper.findNocheckCount();
+    }
+
 }

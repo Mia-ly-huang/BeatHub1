@@ -51,4 +51,29 @@ public class CheckController {
     public WorkInfo getAllWork(@PathVariable("workid") Integer workid){//path地址中的id参数传给workid
         return service.getAllWork(workid);
     }
+
+    /**根据状态查询作品信息：http://localhost:8080/check/passcount
+     * @return
+     */
+    @GetMapping("/passcount")
+    public List<WorkInfo> findpassCount(){return service.findpassCount();
+    }
+    /**根据状态查询作品信息：http://localhost:8080/check/nopasscount
+     * @return
+     */
+    @GetMapping("/nopasscount")
+    public List<WorkInfo> findNopassCount(){return service.findNopassCount();
+    }
+    /**根据状态查询作品信息：http://localhost:8080/check/checkcount
+     * @return
+     */
+    @GetMapping("/checkcount")
+    public List<WorkInfo> findcheckCount(){return service.findcheckCount();
+    }
+    /**根据状态查询作品信息：http://localhost:8080/check/nocheckcount
+     * @return
+     */
+    @GetMapping("/nocheckcount")
+    public List<WorkInfo> findNocheckCount(){return service.findNocheckCount();
+    }
 }

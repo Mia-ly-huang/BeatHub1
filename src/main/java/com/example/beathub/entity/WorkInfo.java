@@ -21,6 +21,10 @@ public class WorkInfo {
     private Integer musiccount;
     private Integer scorecount;
     private Integer textcount;
+    private Integer statecount1;
+    private Integer statecount2;
+    private Integer statecount3;
+    private Integer statecount4;
 
 
 }

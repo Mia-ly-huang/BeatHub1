@@ -12,5 +12,9 @@ public interface CheckService {
     List<voWorkUser> findAllText();
     Integer updateWork(WorkInfo work);
     WorkInfo getAllWork(Integer workid);
-
+    List<WorkInfo> findpassCount();
+    List<WorkInfo> findNopassCount();
+    List<WorkInfo> findNocheckCount();
+    List<WorkInfo> findcheckCount();
 }
+
