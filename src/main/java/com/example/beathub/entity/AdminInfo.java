@@ -12,5 +12,8 @@ public class AdminInfo {
         private Date create_date;
         private String phone;
         private String adminword;
+        private String password;
+        private String introduce;
+        private Date birthday;
 
     }

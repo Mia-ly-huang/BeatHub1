@@ -1,5 +1,7 @@
 package com.example.beathub.controller;
 
+import com.example.beathub.entity.AdminInfo;
+import com.example.beathub.entity.UserInfo;
 import com.example.beathub.service.LoginpowerService;
 import eu.bitwalker.useragentutils.Browser;
 import eu.bitwalker.useragentutils.OperatingSystem;
@@ -14,11 +16,21 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.util.List;
 
+@RequestMapping("loginpower")
 @RestController
 @CrossOrigin
+
 public class LoginpowerController {
+    @Autowired
+    private LoginpowerService service;
+
     @GetMapping("/login")
+    public List<AdminInfo> getLoginInfo(String adminname){
+        return service.findLoginInfo(adminname);
+    }
+
     public String lgoinPage(Model model, HttpServletRequest request, HttpServletResponse response){
 
         String ip = request.getHeader("x-forwarded-for");
@@ -61,6 +73,7 @@ public class LoginpowerController {
                 "\n设备类型："+os.getDeviceType()+
                 "\n产品系列："+os.getGroup()+
                 "\n生成厂商："+os.getManufacturer());
+
         return ip;
     }
 }
