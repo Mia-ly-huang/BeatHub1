@@ -11,14 +11,14 @@ import java.util.List;
 
 @Mapper
 public interface CheckMapper {
-    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='视频' and w.state='待审核' order by uname")
-    List<voWorkUser> findAllVideo();
-    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐谱' and w.state='待审核' order by uname")
-    List<voWorkUser> findAllScore();
-    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐曲' and w.state='待审核' order by uname")
-    List<voWorkUser> findAllMusic();
-    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='专栏' and w.state='待审核' order by uname")
-    List<voWorkUser> findAllText();
+    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='视频' and w.state='待审核' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> findAllVideo(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐谱' and w.state='待审核' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> findAllScore(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐曲' and w.state='待审核' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> findAllMusic(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='专栏' and w.state='待审核' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> findAllText(String workname);
     @Update("update workinfo set state=#{state} where workid=#{workid}")
     Integer updateWork(WorkInfo work);
     @Select("select * from workinfo where workid=#{workid}")

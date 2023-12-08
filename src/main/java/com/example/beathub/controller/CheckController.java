@@ -3,6 +3,7 @@ package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.CheckService;
 import com.example.beathub.vo.voWorkUser;
+import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Update;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -19,20 +20,23 @@ public class CheckController {
      * 返回所有选定分类作品信息 http://localhost:8080/check
      */
     @GetMapping("/video")
-    public List<voWorkUser> findAllVideo(){
-        return service.findAllVideo();
+    public List<voWorkUser> findAllVideo(String workname){
+
+        return service.findAllVideo(workname);
     }
     @GetMapping("/score")
-    public List<voWorkUser> findAllScore(){
-        return service.findAllScore();
+    public List<voWorkUser> findAllScore(String workname){
+
+        return service.findAllScore(workname);
     }
     @GetMapping("/music")
-    public List<voWorkUser> findAllMusic(){
-        return service.findAllMusic();
+    public List<voWorkUser> findAllMusic(String workname){
+        return service.findAllMusic(workname);
     }
     @GetMapping("/text")
-    public List<voWorkUser> findAllText(){
-        return service.findAllText();
+    public List<voWorkUser> findAllText(String workname){
+
+        return service.findAllText(workname);
     }
 
     /**
@@ -75,5 +79,25 @@ public class CheckController {
      */
     @GetMapping("/nocheckcount")
     public List<WorkInfo> findNocheckCount(){return service.findNocheckCount();
+    }
+    @GetMapping("/pages")
+    public PageInfo<voWorkUser> findPageVideo(Integer pageNum,Integer pageSize, String workname){
+        PageInfo<voWorkUser> pageInfov = service.findPageVideo(pageNum,pageSize,workname);
+        return pageInfov;
+    }
+    @GetMapping("/pages2")
+    public PageInfo<voWorkUser> findPageScore(Integer pageNum,Integer pageSize, String workname){
+        PageInfo<voWorkUser> pageInfos = service.findPageScore(pageNum,pageSize,workname);
+        return pageInfos;
+    }
+    @GetMapping("/pages3")
+    public PageInfo<voWorkUser> findPageMusic(Integer pageNum,Integer pageSize, String workname){
+        PageInfo<voWorkUser> pageInfom = service.findPageMusic(pageNum,pageSize,workname);
+        return pageInfom;
+    }
+    @GetMapping("/pages4")
+    public PageInfo<voWorkUser> findPageText(Integer pageNum,Integer pageSize, String workname){
+        PageInfo<voWorkUser> pageInfot = service.findPageText(pageNum,pageSize,workname);
+        return pageInfot;
     }
 }
