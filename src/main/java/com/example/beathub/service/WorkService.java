@@ -3,6 +3,7 @@ import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 
 import com.example.beathub.vo.voUserWorkLike;
+import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voWorkUser;
 import com.github.pagehelper.PageInfo;
 import org.apache.ibatis.annotations.Param;
@@ -29,4 +30,5 @@ public interface WorkService {
     List<WorkInfo> findTextCount();
     List<WorkInfo> findScoreCount();
     List<WorkInfo> findMusicCount();
+    List<voVideoFire> findVideoFire();
 }

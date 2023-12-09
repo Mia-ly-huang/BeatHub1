@@ -1,6 +1,8 @@
 package com.example.beathub.service;
 import com.example.beathub.entity.WorkInfo;
 import java.util.List;
+
+import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voWorkUser;
 import com.example.beathub.mapper.WorkMapper;
 import com.github.pagehelper.PageHelper;
@@ -106,5 +108,10 @@ public class WorkServiceImpl implements WorkService{
     @Override
     public List<WorkInfo> findMusicCount() {
         return  mapper.findMusicCount();
+    }
+
+    @Override
+    public List<voVideoFire> findVideoFire() {
+        return mapper.findVideoFire();
     }
 }

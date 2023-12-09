@@ -6,6 +6,7 @@ import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.example.beathub.vo.voWorkUser;
+import com.example.beathub.vo.voVideoFire;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -164,6 +165,14 @@ public class WorkController {
      */
     @GetMapping("/scorecount")
     public List<WorkInfo> findScoreCount(){return service.findScoreCount();
+    }
+
+    /**前端取得视频数据：http://localhost:8080/work/videofire
+     *
+     * @return
+     */
+    @GetMapping("/videofire")
+    public List<voVideoFire> findVideoFire(){return service.findVideoFire();
     }
 }
 

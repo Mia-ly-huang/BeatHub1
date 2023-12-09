@@ -1,5 +1,6 @@
 package com.example.beathub.mapper;
 import com.example.beathub.entity.WorkInfo;
+import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voWorkUser;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
@@ -64,4 +65,6 @@ public interface WorkMapper {
 
     @Select("select create_date,count(*) as musiccount from workinfo where worksort = \"乐曲\" group by create_date order by create_date")
     List<WorkInfo> findMusicCount();
+    @Select("SELECT w.*, COUNT(*) AS fire FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid INNER JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc")
+    List<voVideoFire> findVideoFire();
 }
