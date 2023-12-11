@@ -31,4 +31,5 @@ public interface WorkService {
     List<WorkInfo> findMusicCount();
     List<voVideoFire> findVideoFire();
     List<voScoreFire> findScoreFire();
+    List<voVideoFire> findVideolimit();
 }

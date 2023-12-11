@@ -175,6 +175,14 @@ public class WorkController {
     public List<voVideoFire> findVideoFire(){return service.findVideoFire();
     }
 
+    /**
+     * 前端获取推荐视频数据：http://localhost:8080/work/videolimit
+     * @return
+     */
+    @GetMapping("/videolimit")
+    public List<voVideoFire> findVideolimit(){return service.findVideolimit();
+    }
+
     @GetMapping("/Scorefire")
     public List<voScoreFire> findScoreFire(){return service.findScoreFire();
     }
