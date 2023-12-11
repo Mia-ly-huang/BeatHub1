@@ -14,11 +14,10 @@ public interface CommentService {
 
     List<voUserWorkComment> findCommentById(Integer cmid);
 
-
+    //    pageNum：当前是第几页，pageSize：每一页展示多少条数据
     PageInfo<voUserWorkComment> findCommentPages(Integer pageNum, Integer pageSize, String uname);
 
     List<voUserWorkComment> findvideoComment();
-
 
     List<voUserWorkComment> findmusicComment();
 

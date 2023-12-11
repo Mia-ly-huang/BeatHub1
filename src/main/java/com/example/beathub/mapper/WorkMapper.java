@@ -1,6 +1,7 @@
 package com.example.beathub.mapper;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.vo.voVideoFire;
+import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
@@ -8,8 +9,6 @@ import org.apache.ibatis.annotations.Delete;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
 import org.apache.ibatis.annotations.Update;
-import org.springframework.web.bind.annotation.*;
-import java.util.ArrayList;
 
 
 @Mapper
@@ -67,4 +66,6 @@ public interface WorkMapper {
     List<WorkInfo> findMusicCount();
     @Select("SELECT w.*, COUNT(*) AS fire FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid INNER JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc")
     List<voVideoFire> findVideoFire();
+    @Select("SELECT w.*, COUNT(*) AS fire FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid INNER JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
+    List<voScoreFire> findScoreFire();
 }

@@ -3,11 +3,11 @@ import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 
 import com.example.beathub.vo.voVideoFire;
+import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
 import com.example.beathub.mapper.WorkMapper;
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 @Service
@@ -113,5 +113,9 @@ public class WorkServiceImpl implements WorkService{
     @Override
     public List<voVideoFire> findVideoFire() {
         return mapper.findVideoFire();
+    }
+    @Override
+    public List<voScoreFire> findScoreFire() {
+        return mapper.findScoreFire();
     }
 }

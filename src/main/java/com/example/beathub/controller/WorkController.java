@@ -1,12 +1,12 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.WorkService;
-import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import com.example.beathub.vo.voWorkUser;
 import com.example.beathub.vo.voVideoFire;
+import com.example.beathub.vo.voScoreFire;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -173,6 +173,10 @@ public class WorkController {
      */
     @GetMapping("/videofire")
     public List<voVideoFire> findVideoFire(){return service.findVideoFire();
+    }
+
+    @GetMapping("/Scorefire")
+    public List<voScoreFire> findScoreFire(){return service.findScoreFire();
     }
 }
 

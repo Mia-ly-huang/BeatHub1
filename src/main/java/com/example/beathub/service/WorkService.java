@@ -2,11 +2,10 @@ package com.example.beathub.service;
 import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 
-import com.example.beathub.vo.voUserWorkLike;
 import com.example.beathub.vo.voVideoFire;
+import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
 import com.github.pagehelper.PageInfo;
-import org.apache.ibatis.annotations.Param;
 
 
 public interface WorkService {
@@ -31,4 +30,5 @@ public interface WorkService {
     List<WorkInfo> findScoreCount();
     List<WorkInfo> findMusicCount();
     List<voVideoFire> findVideoFire();
+    List<voScoreFire> findScoreFire();
 }

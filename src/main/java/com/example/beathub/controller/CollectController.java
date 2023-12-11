@@ -19,7 +19,7 @@ public class CollectController {
     private CollectService service;
 
     /**
-     * 返回所有评论信息 http://localhost:8080/collect/scorecollect
+     * 返回所有收藏乐谱信息 http://localhost:8080/collect/scorecollect
      */
     @GetMapping("/scorecollect")
     public List<voUserWorkCollect> findScoreCollect(){
@@ -27,21 +27,21 @@ public class CollectController {
     }
 
     /**
-     * 返回所有评论信息 http://localhost:8080/collect/textcollect
+     * 返回所有收藏专栏信息 http://localhost:8080/collect/textcollect
      */
     @GetMapping("/textcollect")
     public List<voUserWorkCollect> findTextCollect(){
         return service.findtextCollect();
     }
     /**
-     * 返回所有评论信息 http://localhost:8080/collect/musiccollect
+     * 返回所有收藏乐曲信息 http://localhost:8080/collect/musiccollect
      */
     @GetMapping("/musiccollect")
     public List<voUserWorkCollect> findMusicCollect(){
         return service.findmusicCollect();
     }
     /**
-     * 返回所有评论信息 http://localhost:8080/collect/videocollect
+     * 返回所有收藏视频信息 http://localhost:8080/collect/videocollect
      */
     @GetMapping("/videocollect")
     public List<voUserWorkCollect> findVideoCollect(){
