@@ -186,6 +186,16 @@ public class WorkController {
     @GetMapping("/Scorefire")
     public List<voScoreFire> findScoreFire(){return service.findScoreFire();
     }
+
+    /**
+     * 前端搜索相关视频数据：http://localhost:8080/work/videoonly/${workname}
+     * @param workname
+     * @return
+     */
+    @GetMapping("/videoonly/{workname}")
+    public List<voVideoFire> findVideoonly(@PathVariable String workname){
+        return service.findVideoonly(workname);
+    }
 }
 
 

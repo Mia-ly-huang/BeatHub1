@@ -32,4 +32,5 @@ public interface WorkService {
     List<voVideoFire> findVideoFire();
     List<voScoreFire> findScoreFire();
     List<voVideoFire> findVideolimit();
+    List<voVideoFire> findVideoonly(String workname);
 }

@@ -123,4 +123,9 @@ public class WorkServiceImpl implements WorkService{
     public List<voVideoFire> findVideolimit() {
         return mapper.findVideolimit();
     }
+
+    @Override
+    public List<voVideoFire> findVideoonly(String workname) {
+        return mapper.findVideoonly(workname);
+    }
 }
