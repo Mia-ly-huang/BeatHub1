@@ -67,4 +67,14 @@ public class CollectController {
     public voUserWorkCollect getCollect(@PathVariable("id") Integer collectid){
         return service.findCollectById(collectid).get(0);
     }
+
+    /**
+     * 前端收藏作品信息：http://localhost:8080/collect/add
+     * @param col
+     * @return
+     */
+    @PostMapping("add")
+    public Integer addcol(CollectInfo col) {
+        return service.insertcollect(col);
+    }
 }

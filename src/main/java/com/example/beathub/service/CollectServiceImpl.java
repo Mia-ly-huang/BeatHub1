@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.mapper.CollectMapper;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkLike;
@@ -64,6 +65,11 @@ public class CollectServiceImpl implements CollectService{
     @Override
     public List<voUserWorkCollect> findscoreCollect() {
         return mapper.findscoreCollect();
+    }
+
+    @Override
+    public Integer insertcollect(CollectInfo col) {
+        return mapper.insertcollect(col);
     }
 
 

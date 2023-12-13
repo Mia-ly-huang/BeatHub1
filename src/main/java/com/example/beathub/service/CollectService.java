@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import com.github.pagehelper.PageInfo;
@@ -23,4 +24,5 @@ public interface CollectService {
     List<voUserWorkCollect> findmusicCollect();
     List<voUserWorkCollect> findtextCollect();
     List<voUserWorkCollect> findscoreCollect();
+    Integer insertcollect(CollectInfo col);
 }

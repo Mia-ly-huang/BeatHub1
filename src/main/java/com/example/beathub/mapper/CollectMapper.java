@@ -3,9 +3,12 @@ package com.example.beathub.mapper;
 import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.vo.voUserWorkCollect;
 import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Select;
+import org.springframework.boot.autoconfigure.integration.IntegrationAutoConfiguration;
 
+import java.util.Collection;
 import java.util.List;
 
 @Mapper
@@ -66,4 +69,6 @@ public interface CollectMapper{
             "GROUP BY W.worksort, W.workname, W.workid\n"+
             "ORDER BY W.worksort,scorecount DESC")
     List<voUserWorkCollect> findscoreCollect();
+    @Insert("insert into collectinfo(workid,uid,create_date) values(#{workid},#{uid},sysdate());")
+    Integer insertcollect(CollectInfo col);
 }
