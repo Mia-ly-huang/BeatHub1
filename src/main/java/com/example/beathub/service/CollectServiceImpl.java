@@ -72,5 +72,10 @@ public class CollectServiceImpl implements CollectService{
         return mapper.insertcollect(col);
     }
 
+    @Override
+    public Integer deleteCollect(String uname, Integer workid) {
+        return mapper.deleteCollect(uname,workid);
+    }
+
 
 }

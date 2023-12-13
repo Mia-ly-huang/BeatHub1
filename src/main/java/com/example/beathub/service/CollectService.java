@@ -25,4 +25,5 @@ public interface CollectService {
     List<voUserWorkCollect> findtextCollect();
     List<voUserWorkCollect> findscoreCollect();
     Integer insertcollect(CollectInfo col);
+    Integer deleteCollect(String uname,Integer workid);
 }

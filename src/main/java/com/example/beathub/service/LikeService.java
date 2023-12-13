@@ -1,7 +1,9 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.LikeInfo;
 import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -15,6 +17,9 @@ public interface LikeService {
     List<voUserWorkLike> findmusicLike();
     List<voUserWorkLike> findscoreLike();
     List<voUserWorkLike> findtextLike();
+    Integer insertLike(LikeInfo likeinfo);
+    Integer deleteLike(String uname, Integer workid);
+
 
 
 }
