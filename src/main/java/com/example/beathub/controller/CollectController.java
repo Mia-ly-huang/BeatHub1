@@ -75,7 +75,7 @@ public class CollectController {
      * @return
      */
     @PostMapping("add")
-    public Integer addcol(CollectInfo col) {
+    public Integer addcol(voUserWorkCollect col) {
         return service.insertcollect(col);
     }
 

@@ -83,8 +83,8 @@ public interface LikeMapper {
     @Delete("DELETE from likeinfo WHERE likeid = #{likeid}")
     Integer deleteBylikeid(Integer likeid);
 
-    @Insert("INSERT INTO likeinfo (uid,workid,create_date) VALUES (#{uid},#{workid},SYSDATE())\n")
-    Integer insertLike(LikeInfo likeinfo);
+    @Insert("INSERT INTO likeinfo (uid,workid,create_date) select uid,${workid},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
+    Integer insertLike(voUserWorkLike likeinfo);
 
     @Delete("DELETE likeinfo FROM likeinfo INNER JOIN userinfo ON likeinfo.uid = userinfo.uid WHERE userinfo.uname = '${uname}' AND likeinfo.workid = ${workid}\n")
     Integer deleteLike(@Param("uname") String uname, @Param("workid") Integer workid);

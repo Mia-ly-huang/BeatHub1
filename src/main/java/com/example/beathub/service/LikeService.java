@@ -17,7 +17,7 @@ public interface LikeService {
     List<voUserWorkLike> findmusicLike();
     List<voUserWorkLike> findscoreLike();
     List<voUserWorkLike> findtextLike();
-    Integer insertLike(LikeInfo likeinfo);
+    Integer insertLike(voUserWorkLike likeinfo);
     Integer deleteLike(String uname, Integer workid);
 
 

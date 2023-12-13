@@ -4,6 +4,7 @@ import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import com.example.beathub.vo.voUserWorkLike;
 import org.apache.ibatis.annotations.Delete;
+import org.apache.ibatis.annotations.Insert;
 import org.apache.ibatis.annotations.Mapper;
 import com.example.beathub.entity.CommentInfo;
 import org.apache.ibatis.annotations.Select;
@@ -73,4 +74,8 @@ public interface CommentMapper {
             "ORDER BY W.worksort,scorecount DESC"
     )
     List<voUserWorkComment> findscoreComment();
+
+    @Insert("INSERT INTO commentinfo (uid,workid,cmcontent,create_date) select uid,${workid},${cmcontent},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
+    Integer insertComment(voUserWorkComment com);
+
 }

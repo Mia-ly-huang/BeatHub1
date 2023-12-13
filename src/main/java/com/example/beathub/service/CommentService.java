@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import com.example.beathub.vo.voUserWorkLike;
@@ -24,4 +25,6 @@ public interface CommentService {
     List<voUserWorkComment> findtextComment();
 
     List<voUserWorkComment>findscoreComment();
+    Integer insertComment(voUserWorkComment com);
+
 }

@@ -35,7 +35,7 @@ public class LikeServiceImpl implements LikeService{
     }
 
     @Override
-    public Integer insertLike(LikeInfo likeinfo) {
+    public Integer insertLike(voUserWorkLike likeinfo) {
         return mapper.insertLike(likeinfo);
     }
 

@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.CommentInfo;
 import com.example.beathub.mapper.CommentMapper;
 import com.example.beathub.vo.voUserWorkComment;
 import com.github.pagehelper.PageHelper;
@@ -62,6 +63,11 @@ public class CommentServiceImpl implements CommentService {
     @Override
     public List<voUserWorkComment> findscoreComment() {
         return mapper.findscoreComment();
+    }
+
+    @Override
+    public Integer insertComment(voUserWorkComment com) {
+        return mapper.insertComment(com);
     }
 
 }

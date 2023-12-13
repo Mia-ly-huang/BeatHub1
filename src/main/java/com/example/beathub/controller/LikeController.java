@@ -89,14 +89,19 @@ public class LikeController {
         return service.deleteBylikeid(likeid);
     }
 
+    /**
+     * 用户点赞某作品  http://localhost:8080/like/add
+     * @param likeInfo
+     * @return
+     */
     @PostMapping("add")
-    public Integer addLike(LikeInfo likeInfo) {
+    public Integer addLike(voUserWorkLike likeInfo) {
         return service.insertLike(likeInfo);
     }
 
 
     /**
-     * http://localhost:8080/like/delete
+     * 用户取消点赞  http://localhost:8080/like/delete
      *
      * @param uname
      * @param workid
