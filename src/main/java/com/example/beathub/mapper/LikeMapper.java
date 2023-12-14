@@ -83,11 +83,30 @@ public interface LikeMapper {
     @Delete("DELETE from likeinfo WHERE likeid = #{likeid}")
     Integer deleteBylikeid(Integer likeid);
 
+    /**
+     * 给作品点赞（用户）
+     * @param likeinfo
+     * @return
+     */
     @Insert("INSERT INTO likeinfo (uid,workid,create_date) select uid,${workid},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
     Integer insertLike(voUserWorkLike likeinfo);
 
+    /**
+     * 作品取消点赞（用户）
+     * @param uname
+     * @param workid
+     * @return
+     */
     @Delete("DELETE likeinfo FROM likeinfo INNER JOIN userinfo ON likeinfo.uid = userinfo.uid WHERE userinfo.uname = '${uname}' AND likeinfo.workid = ${workid}\n")
     Integer deleteLike(@Param("uname") String uname, @Param("workid") Integer workid);
 
-
+    /**
+     * 某单个视频点赞数量（用户）
+     * @return
+     */
+    @Select("SELECT W.workname, COUNT(L.workid) AS count\n" +
+            "FROM workinfo W\n" +
+            "LEFT JOIN likeinfo L ON W.workid = L.workid\n" +
+            "WHERE W.workid=#{workid}")
+    List<voUserWorkLike> getLikeCount(Integer workid);
 }

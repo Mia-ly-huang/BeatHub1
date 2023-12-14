@@ -45,6 +45,11 @@ public class LikeServiceImpl implements LikeService{
     }
 
     @Override
+    public List<voUserWorkLike> getLikeCount(Integer workid) {
+        return mapper.getLikeCount(workid);
+    }
+
+    @Override
     public List<voUserWorkLike> findAllLike() {
         List<voUserWorkLike> allLike = mapper.findAllLike();
         return allLike;

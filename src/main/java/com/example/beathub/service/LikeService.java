@@ -19,6 +19,7 @@ public interface LikeService {
     List<voUserWorkLike> findtextLike();
     Integer insertLike(voUserWorkLike likeinfo);
     Integer deleteLike(String uname, Integer workid);
+    List<voUserWorkLike> getLikeCount(Integer workid);
 
 
 

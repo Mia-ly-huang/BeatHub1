@@ -112,4 +112,14 @@ public class LikeController {
         return service.deleteLike(uname, workid);
     }
 
+    /**
+     * 作品点赞数量（用户）
+     * @param workid
+     * @return
+     */
+    @GetMapping("/LikeCount")
+    public List<voUserWorkLike> getCount(Integer workid){
+        return service.getLikeCount(workid);
+    }
+
 }
