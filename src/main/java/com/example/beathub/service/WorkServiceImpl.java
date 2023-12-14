@@ -128,4 +128,9 @@ public class WorkServiceImpl implements WorkService{
     public List<voVideoFire> findVideoonly(String workname) {
         return mapper.findVideoonly(workname);
     }
+
+    @Override
+    public Integer insertWork(voWorkUser worktag) {
+        return mapper.insertWork(worktag);
+    }
 }
