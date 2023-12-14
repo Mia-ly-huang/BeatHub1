@@ -72,4 +72,13 @@ public class CommentController {
     public voUserWorkComment getComment(@PathVariable("id") Integer cmid) {
         return service.findCommentById(cmid).get(0);
     }
+    /**
+     * 前端评论作品信息：http://localhost:8080/comment/add
+     * @param com
+     * @return
+     */
+    @PostMapping("add")
+    public Integer addcom(CommentInfo com) {
+        return service.insertcomment(com);
+    }
 }

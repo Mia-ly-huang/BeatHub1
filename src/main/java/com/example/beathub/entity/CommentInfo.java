@@ -2,6 +2,7 @@ package com.example.beathub.entity;
 
 import lombok.Data;
 
+import java.sql.Timestamp;
 import java.util.Date;
 
 @Data
