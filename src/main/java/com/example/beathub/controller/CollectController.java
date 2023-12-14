@@ -7,6 +7,7 @@ import com.example.beathub.vo.voUserWorkComment;
 import com.example.beathub.vo.voUserWorkLike;
 import com.example.beathub.vo.voWorkUser;
 import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -74,7 +75,18 @@ public class CollectController {
      * @return
      */
     @PostMapping("add")
-    public Integer addcol(CollectInfo col) {
+    public Integer addcol(voUserWorkCollect col) {
         return service.insertcollect(col);
+    }
+
+    /**
+     * http://localhost:8080/collect/delete
+     * @param uname
+     * @param workid
+     * @return
+     */
+    @GetMapping("/delete/{uname}/{workid}")
+    public Integer deleteCol(@PathVariable("uname") String uname,@PathVariable("workid") Integer workid){
+        return service.deleteCollect(uname,workid);
     }
 }

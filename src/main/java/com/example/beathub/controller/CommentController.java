@@ -1,6 +1,7 @@
 package com.example.beathub.controller;
 
 import com.example.beathub.entity.CommentInfo;
+import com.example.beathub.entity.LikeInfo;
 import com.example.beathub.service.CommentService;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
@@ -72,13 +73,14 @@ public class CommentController {
     public voUserWorkComment getComment(@PathVariable("id") Integer cmid) {
         return service.findCommentById(cmid).get(0);
     }
+
     /**
-     * 前端评论作品信息：http://localhost:8080/comment/add
-     * @param com
+     * 用户评论作品  http://localhost:8080/comment/add
+     * @param
      * @return
      */
     @PostMapping("add")
-    public Integer addcom(CommentInfo com) {
-        return service.insertcomment(com);
+    public Integer addCom(voUserWorkComment com) {
+        return service.insertComment(com);
     }
 }

@@ -25,6 +25,8 @@ public interface CommentService {
     List<voUserWorkComment> findtextComment();
 
     List<voUserWorkComment>findscoreComment();
+    Integer insertComment(voUserWorkComment com);
+
 
     Integer insertcomment(CommentInfo com);
 

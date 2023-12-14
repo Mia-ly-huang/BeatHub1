@@ -1,6 +1,7 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.WorkService;
+import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
@@ -196,6 +197,17 @@ public class WorkController {
     public List<voVideoFire> findVideoonly(@PathVariable String workname){
         return service.findVideoonly(workname);
     }
+
+    /**
+     * 用户投稿作品：http://localhost:8080/work/add
+     * @param worktag
+     * @return
+     */
+    @PostMapping("add")
+    public Integer addWork(voWorkUser worktag) {
+        return service.insertWork(worktag);
+    }
+
 }
 
 

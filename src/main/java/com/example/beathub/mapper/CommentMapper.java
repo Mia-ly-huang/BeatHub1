@@ -74,6 +74,10 @@ public interface CommentMapper {
             "ORDER BY W.worksort,scorecount DESC"
     )
     List<voUserWorkComment> findscoreComment();
+
+    @Insert("INSERT INTO commentinfo (uid,workid,cmcontent,create_date) select uid,${workid},${cmcontent},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
+    Integer insertComment(voUserWorkComment com);
+
     @Insert("insert into commentinfo(workid,uid,create_date,cmid,cmcontent) values(#{cmid},#{uid},#{cmcontent},#{workid},sysdate());")
     Integer insertcomment(CommentInfo com);
 }

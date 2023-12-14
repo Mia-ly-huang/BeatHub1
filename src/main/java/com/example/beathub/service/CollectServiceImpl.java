@@ -68,8 +68,13 @@ public class CollectServiceImpl implements CollectService{
     }
 
     @Override
-    public Integer insertcollect(CollectInfo col) {
+    public Integer insertcollect(voUserWorkCollect col) {
         return mapper.insertcollect(col);
+    }
+
+    @Override
+    public Integer deleteCollect(String uname, Integer workid) {
+        return mapper.deleteCollect(uname,workid);
     }
 
 

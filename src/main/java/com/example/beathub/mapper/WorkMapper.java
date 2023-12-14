@@ -1,5 +1,6 @@
 package com.example.beathub.mapper;
 import com.example.beathub.entity.WorkInfo;
+import com.example.beathub.vo.voUserWorkLike;
 import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
@@ -72,4 +73,26 @@ public interface WorkMapper {
     List<voVideoFire> findVideoonly(String workname);
     @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
     List<voScoreFire> findScoreFire();
+
+    /**
+     * 作品投稿（用户）
+     * @param worktag
+     * @return
+     */
+    @Insert("\tINSERT INTO workinfo (uid, create_date, workname, introduction, worksort, work, cover,state,tagid)\n" +
+            "SELECT \n" +
+            "    U.uid,\n" +
+            "    SYSDATE(),\n" +
+            "    '${workname}',\n" +
+            "    '${introduction}',\n" +
+            "    '${worksort}',\n" +
+            "    '${work}',\n" +
+            "    '${cover}',\n" +
+            "\t\t'待审核',\n" +
+            "    T.tagid\n" +
+            "FROM \n" +
+            "    userinfo U\n" +
+            "INNER JOIN \n" +
+            "    tag T ON U.uname = '${uname}' AND T.tagname = '${tagname}' ")
+    Integer insertWork(voWorkUser worktag);
 }

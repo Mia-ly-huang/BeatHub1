@@ -1,5 +1,6 @@
 package com.example.beathub.service;
 
+import com.example.beathub.entity.LikeInfo;
 import com.example.beathub.mapper.LikeMapper;
 import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageHelper;
@@ -31,6 +32,21 @@ public class LikeServiceImpl implements LikeService{
     @Override
     public List<voUserWorkLike> findtextLike() {
         return mapper.findtextLike();
+    }
+
+    @Override
+    public Integer insertLike(voUserWorkLike likeinfo) {
+        return mapper.insertLike(likeinfo);
+    }
+
+    @Override
+    public Integer deleteLike(String uname, Integer workid) {
+        return mapper.deleteLike(uname, workid);
+    }
+
+    @Override
+    public List<voUserWorkLike> getLikeCount(Integer workid) {
+        return mapper.getLikeCount(workid);
     }
 
     @Override

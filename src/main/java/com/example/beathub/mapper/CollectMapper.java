@@ -2,10 +2,7 @@ package com.example.beathub.mapper;
 
 import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.vo.voUserWorkCollect;
-import org.apache.ibatis.annotations.Delete;
-import org.apache.ibatis.annotations.Insert;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 import org.springframework.boot.autoconfigure.integration.IntegrationAutoConfiguration;
 
 import java.util.Collection;
@@ -69,6 +66,11 @@ public interface CollectMapper{
             "GROUP BY W.worksort, W.workname, W.workid\n"+
             "ORDER BY W.worksort,scorecount DESC")
     List<voUserWorkCollect> findscoreCollect();
-    @Insert("insert into collectinfo(workid,uid,create_date) values(#{workid},#{uid},sysdate());")
-    Integer insertcollect(CollectInfo col);
+    @Insert("INSERT INTO collectinfo (uid,workid,create_date) select uid,${workid},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
+    Integer insertcollect(voUserWorkCollect col);
+
+    @Delete("DELETE collectinfo FROM collectinfo \n" +
+            "INNER JOIN userinfo ON collectinfo.uid = userinfo.uid \n"+
+            "WHERE userinfo.uname= '${username}' AND collectinfo.workid= ${work_id}")
+    Integer deleteCollect(@Param("username") String username, @Param("work_id") Integer work_id);
 }
