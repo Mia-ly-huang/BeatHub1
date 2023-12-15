@@ -45,4 +45,12 @@ public class UserServiceImpl implements UserService{
     public Integer updateUser(UserInfo user) {
         return mapper.updateUser(user);
     }
+    @Override
+    public Integer insertUser(UserInfo user) {
+        return mapper.insertUser(user);
+    }
+    @Override
+    public UserInfo findUserBYNAME(String uname) {
+        return mapper.findUserBYNAME(uname);
+    }
 }

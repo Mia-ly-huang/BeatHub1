@@ -25,7 +25,7 @@ public class UserController {
         return service.findAllUser(uname);
     }
     /**
-     * 修改学生信息： http://localhost:8080/stu/update post请求
+     * 修改学生信息： http://localhost:8080/user/update post请求
      * @param userInfo
      * @return
      */
@@ -54,5 +54,25 @@ public class UserController {
         return service.deleteBYID(uid);
     }
 
+    /**
+     * 添加学生信息：  http://localhost:8080/user/odd post请求
+     * @param userInfo
+     * @return
+     */
+
+
+    @PostMapping("add")
+    public Integer addUser(UserInfo userInfo){
+        return service.insertUser(userInfo);
+    }
+
+    /**
+     * 根据主键编号提取用户信息： http://localhost:8080/get1/#{uname}    get请求
+     * @return
+     */
+    @GetMapping("/query/{uname}")
+    public UserInfo getUserBYNAME(@PathVariable("uname") String uname){
+        return service.findUserBYNAME(uname);
+    }
 
 }
