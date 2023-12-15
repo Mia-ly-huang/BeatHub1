@@ -185,7 +185,8 @@ public class WorkController {
     }
 
     @GetMapping("/Scorefire")
-    public List<voScoreFire> findScoreFire(){return service.findScoreFire();
+    public List<voScoreFire> findScoreFire(String workname){
+        return service.findScoreFire(workname);
     }
 
     /**

@@ -114,11 +114,11 @@ public class WorkServiceImpl implements WorkService{
     public List<voVideoFire> findVideoFire() {
         return mapper.findVideoFire();
     }
-    @Override
-    public List<voScoreFire> findScoreFire() {
-        return mapper.findScoreFire();
-    }
 
+    @Override
+    public List<voScoreFire> findScoreFire(String workname) {
+        return mapper.findScoreFire(workname);
+    }
     @Override
     public List<voVideoFire> findVideolimit() {
         return mapper.findVideolimit();

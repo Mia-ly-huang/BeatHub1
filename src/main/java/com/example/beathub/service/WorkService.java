@@ -30,7 +30,9 @@ public interface WorkService {
     List<WorkInfo> findScoreCount();
     List<WorkInfo> findMusicCount();
     List<voVideoFire> findVideoFire();
-    List<voScoreFire> findScoreFire();
+
+    List<voScoreFire> findScoreFire(String workname);
+
     List<voVideoFire> findVideolimit();
     List<voVideoFire> findVideoonly(String workname);
     Integer insertWork(voWorkUser worktag);

@@ -5,6 +5,7 @@ import org.apache.ibatis.type.NStringTypeHandler;
 
 @Data
 public class WorkInfo {
+    private Integer tagid;
     private Integer workid;
     private String workname;
     private String introduction;
@@ -26,6 +27,4 @@ public class WorkInfo {
     private Integer statecount2;
     private Integer statecount3;
     private Integer statecount4;
-
-
 }

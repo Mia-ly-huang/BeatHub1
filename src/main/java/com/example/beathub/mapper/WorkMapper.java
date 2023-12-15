@@ -54,16 +54,16 @@ public interface WorkMapper {
     @Select("select worksort,count(*) as worksortcount from workinfo group by worksort order by worksort")
     List<WorkInfo> findSortCount();
 
-    @Select("select create_date,count(*) as vediocount from workinfo where worksort = \"视频\" group by create_date order by create_date")
+    @Select("select create_date,count(*) as vediocount from workinfo where worksort = '视频' group by create_date order by create_date")
     List<WorkInfo> findVedioCount();
 
-    @Select("select create_date,count(*) as textcount from workinfo where worksort = \"专栏\" group by create_date order by create_date")
+    @Select("select create_date,count(*) as textcount from workinfo where worksort = '专栏' group by create_date order by create_date")
     List<WorkInfo> findTextCount();
 
-    @Select("select create_date,count(*) as scorecount from workinfo where worksort = \"乐谱\" group by create_date order by create_date")
+    @Select("select create_date,count(*) as scorecount from workinfo where worksort = '乐谱' group by create_date order by create_date")
     List<WorkInfo> findScoreCount();
 
-    @Select("select create_date,count(*) as musiccount from workinfo where worksort = \"乐曲\" group by create_date order by create_date")
+    @Select("select create_date,count(*) as musiccount from workinfo where worksort = '乐曲' group by create_date order by create_date")
     List<WorkInfo> findMusicCount();
     @Select("SELECT w.*, COUNT(*) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc limit 32")
     List<voVideoFire> findVideoFire();
@@ -71,8 +71,8 @@ public interface WorkMapper {
     List<voVideoFire> findVideolimit();
     @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' and(w.workname like '%${workname}%' or u.uname like '%${workname}%') GROUP BY w.workid order by fire desc")
     List<voVideoFire> findVideoonly(String workname);
-    @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
-    List<voScoreFire> findScoreFire();
+    @Select("SELECT w.*, COUNT(*) AS fire, w.workname FROM workinfo w INNER JOIN userinfo u ON u.uid = w.uid left JOIN tag t ON t.tagid = w.tagid where W.workname LIKE '%${workname}%'  and state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
+    List<voScoreFire> findScoreFire(String workname);
 
     /**
      * 作品投稿（用户）
