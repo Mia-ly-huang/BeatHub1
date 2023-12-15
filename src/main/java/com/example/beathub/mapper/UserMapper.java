@@ -19,4 +19,11 @@ public interface UserMapper {
 
     @Update("update userinfo set uname = #{uname},upassword = #{upassword},usex = #{usex},uinterest = #{uinterest},udate = #{udate},phone = #{phone} WHERE uid = #{uid};")
     Integer updateUser(UserInfo user);
+
+    @Insert("INSERT INTO userinfo  (uname, upassword, usex, uinterest, udate, phone)\n" +
+            " VALUES (#{uname},#{upassword},#{usex},#{uinterest},sysdate(),#{phone})")
+    Integer insertUser(UserInfo user);
+
+    @Select("SELECT uid,uname,udate,phone,uinterest,upassword,usex FROM userinfo WHERE uname = '${uname}'\n")
+    UserInfo findUserBYNAME(String uname);
 }

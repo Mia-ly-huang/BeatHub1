@@ -11,5 +11,6 @@ public interface UserService {
     UserInfo findUserBYID(Integer uid);
     Integer deleteBYID(Integer uid);
     Integer updateUser(UserInfo user);
-
+    Integer insertUser(UserInfo user);
+    UserInfo findUserBYNAME(String uname);
 }
