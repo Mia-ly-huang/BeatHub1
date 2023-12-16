@@ -27,8 +27,7 @@ public interface CommentService {
     List<voUserWorkComment>findscoreComment();
     Integer insertComment(voUserWorkComment com);
 
-
-    Integer insertcomment(CommentInfo com);
+    List<voUserWorkComment> findonlyComment(String workid);
 
 
 }

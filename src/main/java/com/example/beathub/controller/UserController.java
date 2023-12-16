@@ -75,4 +75,9 @@ public class UserController {
         return service.findUserBYNAME(uname);
     }
 
+
+    @PostMapping("change")
+    public Integer updateUsera(UserInfo userInfo){
+        return service.updateUser(userInfo);
+    }
 }

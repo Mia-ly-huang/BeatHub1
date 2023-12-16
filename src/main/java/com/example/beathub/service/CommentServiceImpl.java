@@ -73,8 +73,8 @@ public class CommentServiceImpl implements CommentService {
     }
 
     @Override
-    public Integer insertcomment(CommentInfo com) {
-        return mapper.insertcomment(com);
+    public List<voUserWorkComment> findonlyComment(String workid) {
+        return mapper.findonlyComment(workid);
     }
 
 

@@ -55,12 +55,10 @@ public class CommentController {
     /**
      * 返回所有评论信息 http://localhost:8080/comment/list
      */
-     //@GetMapping("list")
-   // public List<voUserWorkComment> findAllComment(){
-    //return service.findAllComment();
-    //}
+
     @GetMapping("list")
     public List<voUserWorkComment> findCommentByUname(String uname) {
+
         return service.findCommentByUname(uname);
     }
 
@@ -82,5 +80,15 @@ public class CommentController {
     @PostMapping("add")
     public Integer addCom(voUserWorkComment com) {
         return service.insertComment(com);
+    }
+
+    /**
+     * 前端评论的特定作品内容反显：http://localhost:8080/comment/find/#{workid}
+     * @param workid
+     * @return
+     */
+    @GetMapping("find/{workid}")
+    public List<voUserWorkComment> findonlyComment(@PathVariable String workid){
+        return service.findonlyComment(workid);
     }
 }

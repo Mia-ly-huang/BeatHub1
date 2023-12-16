@@ -75,9 +75,16 @@ public interface CommentMapper {
     )
     List<voUserWorkComment> findscoreComment();
 
-    @Insert("INSERT INTO commentinfo (uid,workid,cmcontent,create_date) select uid,${workid},${cmcontent},SYSDATE() FROM userinfo WHERE uname = '${uname}'")
+    @Insert("INSERT INTO commentinfo (uid,workid,cmcontent,create_date) select uid,${workid},'${cmcontent}',SYSDATE() FROM userinfo WHERE uname = '${uname}'")
     Integer insertComment(voUserWorkComment com);
 
     @Insert("insert into commentinfo(workid,uid,create_date,cmid,cmcontent) values(#{cmid},#{uid},#{cmcontent},#{workid},sysdate());")
     Integer insertcomment(CommentInfo com);
+
+
+    @Select("select C.cmid,C.cmcontent,U.uid,W.workid,C.create_date,U.uname\n" +
+            "from commentinfo C\n"+
+            "join workinfo W on C.workid=W.workid\n" +
+            "join userinfo U on C.uid=U.uid where W.workid=#{workid} \n")
+    List<voUserWorkComment> findonlyComment(String workid);
 }
