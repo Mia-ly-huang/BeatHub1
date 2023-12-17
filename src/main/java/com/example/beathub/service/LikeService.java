@@ -20,7 +20,6 @@ public interface LikeService {
     Integer insertLike(voUserWorkLike likeinfo);
     Integer deleteLike(String uname, Integer workid);
     List<voUserWorkLike> getLikeCount(Integer workid);
-
-
+    List<voUserWorkLike> findAllLikeBYNAME(String uname);
 
 }

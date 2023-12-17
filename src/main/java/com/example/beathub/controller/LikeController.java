@@ -91,6 +91,7 @@ public class LikeController {
 
     /**
      * 用户点赞某作品  http://localhost:8080/like/add
+     *
      * @param likeInfo
      * @return
      */
@@ -114,12 +115,23 @@ public class LikeController {
 
     /**
      * 作品点赞数量（用户）
+     *
      * @param workid
      * @return
      */
     @GetMapping("/LikeCount")
-    public List<voUserWorkLike> getCount(Integer workid){
+    public List<voUserWorkLike> getCount(Integer workid) {
         return service.getLikeCount(workid);
+    }
+
+    /**
+     * 返回个人点赞信息 http://localhost:8080/like/query/{uname}
+     */
+
+    @GetMapping("/query/{uname}")
+    public List<voUserWorkLike> getAllLikeBYNAME(@PathVariable("uname") String uname){
+        List<voUserWorkLike> infoList = service.findAllLikeBYNAME(uname);
+        return infoList;
     }
 
 }

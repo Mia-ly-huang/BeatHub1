@@ -11,6 +11,7 @@ import java.util.List;
 public interface LikeMapper {
     /**
      * 专栏点赞排名
+     *
      * @return
      */
     @Select("SELECT W.workname, COUNT(C.workid) AS textcount\n" +
@@ -23,6 +24,7 @@ public interface LikeMapper {
 
     /**
      * 视频点赞排名
+     *
      * @return
      */
     @Select("SELECT W.workname, COUNT(C.workid) AS videocount\n" +
@@ -35,6 +37,7 @@ public interface LikeMapper {
 
     /**
      * 乐曲点赞排名
+     *
      * @return
      */
     @Select("SELECT W.workname, COUNT(C.workid) AS musiccount\n" +
@@ -47,6 +50,7 @@ public interface LikeMapper {
 
     /**
      * 乐谱点赞排名
+     *
      * @return
      */
     @Select("SELECT W.workname, COUNT(C.workid) AS scorecount\n" +
@@ -56,8 +60,10 @@ public interface LikeMapper {
             "GROUP BY W.worksort, W.workname, W.workid\n" +
             "ORDER BY W.worksort,scorecount DESC")
     List<voUserWorkLike> findscoreLike();
+
     /**
      * 查找所有作品，但没用
+     *
      * @return
      */
 
@@ -69,6 +75,7 @@ public interface LikeMapper {
 
     /**
      * 显示所有作品并查询
+     *
      * @param workname
      * @return
      */
@@ -85,6 +92,7 @@ public interface LikeMapper {
 
     /**
      * 给作品点赞（用户）
+     *
      * @param likeinfo
      * @return
      */
@@ -93,6 +101,7 @@ public interface LikeMapper {
 
     /**
      * 作品取消点赞（用户）
+     *
      * @param uname
      * @param workid
      * @return
@@ -102,6 +111,7 @@ public interface LikeMapper {
 
     /**
      * 某单个视频点赞数量（用户）
+     *
      * @return
      */
     @Select("SELECT W.workname, COUNT(L.workid) AS count\n" +
@@ -109,4 +119,17 @@ public interface LikeMapper {
             "LEFT JOIN likeinfo L ON W.workid = L.workid\n" +
             "WHERE W.workid=#{workid}")
     List<voUserWorkLike> getLikeCount(Integer workid);
+
+    /**
+     * 查找所有作品，但没用
+     *
+     * @return
+     */
+
+    @Select("SELECT W.workid,U.uname,W.workname,L.likeid,L.create_date,U.phone,W.worksort \n" +
+            "FROM likeinfo L \n" +
+            "JOIN workinfo W on L.workid = W.workid\n" +
+            "join userinfo U on L.uid = U.uid\n" +
+            "where U.uname=#{uname}")
+    List<voUserWorkLike> findAllLikeBYNAME(String uname);
 }
