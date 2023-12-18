@@ -15,7 +15,7 @@ public interface TagMapper {
     @Select("select * from tag where tagname like '%${tagname}%'")
     List<Tag> findAllTag(String tagname );
 
-    @Select("select work.workname,work.`work`,work.cover,work.create_date,user.uname,tag.tagname from workinfo work\n" +
+    @Select("select work.workid,work.workname,work.`work`,work.cover,work.create_date,user.uname,tag.tagname from workinfo work\n" +
             "join userinfo user on work.uid = user.uid\n" +
             "JOIN tag ON work.tagid = tag.tagid\n" +
             "where work.worksort = '乐曲' and tag.tagid=#{tagid} and work.state = '审核通过'")
