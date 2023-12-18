@@ -37,4 +37,6 @@ public interface WorkService {
     List<voVideoFire> findVideoonly(String workname);
     Integer insertWork(voWorkUser worktag);
     List<voVideoFire> findsameVideo(Integer tagid);
+    Integer sharecount(Integer workid);
+    List<voVideoFire> shareshow(Integer workid);
 }

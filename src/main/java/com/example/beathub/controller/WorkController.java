@@ -218,6 +218,26 @@ public class WorkController {
     public List<voVideoFire> findsameVideo(@PathVariable Integer tagid){
         return service.findsameVideo(tagid);
     }
+
+    /**
+     * 进入相关视频页面自动+1:http://localhost:8080/work/share/{workid}
+     * @param workid
+     * @return
+     */
+    @GetMapping("share/{workid}")
+    public Integer sharecount(@PathVariable Integer workid){
+        return service.sharecount(workid);
+    }
+
+    /**
+     * 获取的统计播放量显示：http://localhost:8080/work/shareshow/{workid}
+     * @param workid
+     * @return
+     */
+    @GetMapping("shareshow/{workid}")
+    public List<voVideoFire> shareshow(@PathVariable Integer workid){
+        return service.shareshow(workid);
+    }
 }
 
 

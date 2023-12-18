@@ -138,4 +138,15 @@ public class WorkServiceImpl implements WorkService{
     public List<voVideoFire> findsameVideo(Integer tagid) {
         return mapper.findsameVideo(tagid);
     }
+
+    @Override
+    public Integer sharecount(Integer workid) {
+        return mapper.sharecount(workid);
+    }
+
+    @Override
+    public List<voVideoFire> shareshow(Integer workid) {
+        return mapper.shareshow(workid);
+    }
+
 }

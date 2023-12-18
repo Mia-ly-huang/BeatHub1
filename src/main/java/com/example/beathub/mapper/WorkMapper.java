@@ -98,4 +98,9 @@ public interface WorkMapper {
 
     @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' and tagid like '%${tagid}%' GROUP BY w.workid order by fire desc limit 4")
     List<voVideoFire> findsameVideo(Integer tagid);
+
+    @Update("update  workinfo SET sharecount = sharecount + 1 WHERE workid =#{workid}")
+    Integer sharecount(Integer workid);
+    @Select("select workname, sharecount from workinfo where workid=#{workid}")
+    List<voVideoFire> shareshow(Integer workid);
 }
