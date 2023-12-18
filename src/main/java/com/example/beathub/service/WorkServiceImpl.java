@@ -133,4 +133,9 @@ public class WorkServiceImpl implements WorkService{
     public Integer insertWork(voWorkUser worktag) {
         return mapper.insertWork(worktag);
     }
+
+    @Override
+    public List<voVideoFire> findsameVideo(Integer tagid) {
+        return mapper.findsameVideo(tagid);
+    }
 }

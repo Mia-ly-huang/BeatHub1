@@ -119,8 +119,9 @@ public class LikeController {
      * @param workid
      * @return
      */
-    @GetMapping("/LikeCount")
-    public List<voUserWorkLike> getCount(Integer workid) {
+    @GetMapping("/LikeCount/{workid}")
+    public List<voUserWorkLike> getCount(@PathVariable Integer workid) {
+
         return service.getLikeCount(workid);
     }
 

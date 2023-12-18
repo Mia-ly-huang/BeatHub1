@@ -87,4 +87,10 @@ public interface CommentMapper {
             "join workinfo W on C.workid=W.workid\n" +
             "join userinfo U on C.uid=U.uid where W.workid=#{workid} \n")
     List<voUserWorkComment> findonlyComment(String workid);
+
+    @Select("SELECT W.workname, COUNT(C.workid) AS count\n" +
+            "FROM workinfo W\n" +
+            "LEFT JOIN commentinfo C ON W.workid = C.workid\n" +
+            "WHERE W.workid=#{workid}")
+    List<voUserWorkComment> getCommentCount(Integer workid);
 }

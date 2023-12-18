@@ -28,6 +28,7 @@ public interface CommentService {
     Integer insertComment(voUserWorkComment com);
 
     List<voUserWorkComment> findonlyComment(String workid);
+    List<voUserWorkComment> getCommentCount(Integer workid);
 
 
 }

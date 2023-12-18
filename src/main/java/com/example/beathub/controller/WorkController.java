@@ -209,6 +209,15 @@ public class WorkController {
         return service.insertWork(worktag);
     }
 
+    /**
+     * 前端视频详情页推荐功能：http://localhost:8080/work/same/${tagid}
+     * @param tagid
+     * @return
+     */
+    @GetMapping("same/{tagid}")
+    public List<voVideoFire> findsameVideo(@PathVariable Integer tagid){
+        return service.findsameVideo(tagid);
+    }
 }
 
 

@@ -78,6 +78,7 @@ public class UserController {
 
     @PostMapping("change")
     public Integer updateUsera(UserInfo userInfo){
+
         return service.updateUser(userInfo);
     }
 }

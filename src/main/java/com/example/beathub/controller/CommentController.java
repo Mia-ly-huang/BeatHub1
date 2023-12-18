@@ -91,4 +91,14 @@ public class CommentController {
     public List<voUserWorkComment> findonlyComment(@PathVariable String workid){
         return service.findonlyComment(workid);
     }
+
+    /**
+     * 反显评论数
+     * @param workid
+     * @return
+     */
+    @GetMapping("commentCount/{workid}")
+    public List<voUserWorkComment> getCommentCount(@PathVariable Integer workid){
+        return service.getCommentCount(workid);
+    }
 }
