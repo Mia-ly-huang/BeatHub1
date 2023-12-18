@@ -22,6 +22,7 @@ public class voUserWorkComment {
     private Integer scorecount;
     private Integer textcount;
     private Integer musiccount;
+    private Integer count;
 
 
 }

@@ -77,5 +77,10 @@ public class CommentServiceImpl implements CommentService {
         return mapper.findonlyComment(workid);
     }
 
+    @Override
+    public List<voUserWorkComment> getCommentCount(Integer workid) {
+        return mapper.getCommentCount(workid);
+    }
+
 
 }

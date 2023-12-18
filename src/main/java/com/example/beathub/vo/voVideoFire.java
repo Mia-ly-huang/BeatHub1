@@ -23,6 +23,7 @@ public class voVideoFire {
     private Integer fire;
     private Integer tagid;
     private String tagname;
+    private Integer sharecount;
 
 
 }
