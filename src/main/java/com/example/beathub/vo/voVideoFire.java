@@ -21,6 +21,8 @@ public class voVideoFire {
     private String state;
     private Integer likeid;
     private Integer fire;
+    private Integer tagid;
+    private String tagname;
 
 
 }
