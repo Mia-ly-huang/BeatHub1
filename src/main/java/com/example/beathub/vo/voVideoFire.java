@@ -16,7 +16,7 @@ public class voVideoFire {
     private String introduction;
     private String worksort;
     private String work;
-    private Integer cover;
+    private String cover;
     private Date create_date;
     private String state;
     private Integer likeid;
