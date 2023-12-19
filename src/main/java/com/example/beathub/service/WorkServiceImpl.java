@@ -149,4 +149,9 @@ public class WorkServiceImpl implements WorkService{
         return mapper.shareshow(workid);
     }
 
+    @Override
+    public List<voScoreFire> findScoreonly(String workname) {
+        return mapper.findScoreonly(workname);
+    }
+
 }

@@ -238,6 +238,16 @@ public class WorkController {
     public List<voVideoFire> shareshow(@PathVariable Integer workid){
         return service.shareshow(workid);
     }
+
+    /**
+     * 前端乐谱查询页面功能：http://localhost:8080/work/Scoreonly/{workname}
+     * @param workname
+     * @return
+     */
+    @GetMapping("/Scoreonly/{workname}")
+    public List<voScoreFire> findScoreonly(@PathVariable String workname){
+        return service.findScoreonly(workname);
+    }
 }
 
 

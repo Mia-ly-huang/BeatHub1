@@ -71,7 +71,7 @@ public interface WorkMapper {
     List<voVideoFire> findVideolimit();
     @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='视频' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 40")
     List<voVideoFire> findVideoonly(String workname);
-    @Select("SELECT w.*, COUNT(*) AS fire, w.workname FROM workinfo w INNER JOIN userinfo u ON u.uid = w.uid left JOIN tag t ON t.tagid = w.tagid where W.workname LIKE '%${workname}%'  and state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
+    @Select("SELECT w.*,u.uname, COUNT(*) AS fire, w.workname FROM workinfo w INNER JOIN userinfo u ON u.uid = w.uid left JOIN tag t ON t.tagid = w.tagid where W.workname LIKE '%${workname}%'  and state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc limit 32")
     List<voScoreFire> findScoreFire(String workname);
 
     /**
@@ -103,4 +103,6 @@ public interface WorkMapper {
     Integer sharecount(Integer workid);
     @Select("select workname, sharecount from workinfo where workid=#{workid}")
     List<voVideoFire> shareshow(Integer workid);
+    @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='乐谱' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 40")
+    List<voScoreFire> findScoreonly(String workname);
 }
