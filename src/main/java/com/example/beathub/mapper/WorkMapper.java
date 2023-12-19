@@ -17,7 +17,7 @@ public interface WorkMapper {
     @Select("select work.*,user.uname from workinfo work join userinfo user on work.uid = user.uid where work.workid=#{workid} order by work.create_date desc")
     List<voWorkUser> findAllWorkAndUser(@Param("workid") Integer workid);
 
-    @Select("select work.*,user.uname,user.uimage from workinfo work\n" +
+    @Select("select work.*,user.uname from workinfo work\n" +
             "            join userinfo user on work.uid = user.uid\n" +
             "            where work.worksort = \"专栏\" and work.workname like '%${workname}%' and work.state like '%${state}%' \n" +
             "            order by work.create_date desc")
