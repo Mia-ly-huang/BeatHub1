@@ -1,6 +1,7 @@
 package com.example.beathub.vo;
 
 import lombok.Data;
+import org.w3c.dom.Text;
 
 import java.sql.Timestamp;
 import java.util.Date;
@@ -20,4 +21,6 @@ public class voWorkUser {
     private String tagname;
     private Integer tagid;
     private String tagenglish;
+   
+
 }
