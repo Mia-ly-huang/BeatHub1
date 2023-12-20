@@ -45,4 +45,5 @@ public interface WorkService {
     List<voTextFire> findtextFire();
     List<voTextFire> findtextcomment();
     List<voTextFire> findtexttime();
+    List<voTextFire> findtextfire();
 }

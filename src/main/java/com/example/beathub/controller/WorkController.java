@@ -282,6 +282,16 @@ public class WorkController {
     public List<voTextFire> findtexttime(){
         return service.findtexttime();
     }
+
+    /**
+     * 前端获取专栏数据：http://localhost:8080/work/texthot
+     * @return
+     */
+    @GetMapping("/texthot")
+    public List<voTextFire> findtexthot(){
+        return service.findtextfire();
+    }
+
 }
 
 

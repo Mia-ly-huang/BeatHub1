@@ -175,5 +175,9 @@ public class WorkServiceImpl implements WorkService{
         return mapper.findtexttime();
     }
 
+    @Override
+    public List<voTextFire> findtextfire() {
+        return mapper.findtextfire();
+    }
 
 }
