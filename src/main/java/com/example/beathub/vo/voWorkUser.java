@@ -16,7 +16,7 @@ public class voWorkUser {
     private Date create_date;
     private Integer uid;
     private String uname;
-    private String uimage;
+
     private String tagname;
     private Integer tagid;
     private String tagenglish;

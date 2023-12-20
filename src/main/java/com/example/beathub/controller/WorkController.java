@@ -1,13 +1,10 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.WorkService;
-import com.example.beathub.vo.voUserWorkLike;
+import com.example.beathub.vo.*;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
-import com.example.beathub.vo.voWorkUser;
-import com.example.beathub.vo.voVideoFire;
-import com.example.beathub.vo.voScoreFire;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -247,6 +244,43 @@ public class WorkController {
     @GetMapping("/Scoreonly/{workname}")
     public List<voScoreFire> findScoreonly(@PathVariable String workname){
         return service.findScoreonly(workname);
+    }
+
+    /**
+     * 前端搜索相关专栏内容：http://localhost:8080/work/textonly/{workname}
+     * @param workname
+     * @return
+     */
+    @GetMapping("textonly/{workname}")
+    public List<voTextFire> findtextonly(@PathVariable String workname){
+        return service.findtextonly(workname);
+    }
+
+    /**
+     * 前端获取专栏数据：http://localhost:8080/work/textfire
+     * @return
+     */
+    @GetMapping("/textfire")
+    public List<voTextFire> findtextfire(){
+        return service.findtextFire();
+    }
+
+    /**
+     * 前端获取专栏数据：http://localhost:8080/work/textcomment
+     * @return
+     */
+    @GetMapping("/textcomment")
+    public List<voTextFire> findtextcomment(){
+        return service.findtextcomment();
+    }
+
+    /**
+     * 前端获取专栏数据：http://localhost:8080/work/texttime
+     * @return
+     */
+    @GetMapping("/texttime")
+    public List<voTextFire> findtexttime(){
+        return service.findtexttime();
     }
 }
 
