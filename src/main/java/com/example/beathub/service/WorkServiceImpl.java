@@ -2,6 +2,7 @@ package com.example.beathub.service;
 import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 
+import com.example.beathub.vo.voTextFire;
 import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
@@ -147,6 +148,36 @@ public class WorkServiceImpl implements WorkService{
     @Override
     public List<voVideoFire> shareshow(Integer workid) {
         return mapper.shareshow(workid);
+    }
+
+    @Override
+    public List<voScoreFire> findScoreonly(String workname) {
+        return mapper.findScoreonly(workname);
+    }
+
+    @Override
+    public List<voTextFire> findtextonly(String workname) {
+        return mapper.findtextonly(workname);
+    }
+
+    @Override
+    public List<voTextFire> findtextFire() {
+        return mapper.findtextFire();
+    }
+
+    @Override
+    public List<voTextFire> findtextcomment() {
+        return mapper.findtextcomment();
+    }
+
+    @Override
+    public List<voTextFire> findtexttime() {
+        return mapper.findtexttime();
+    }
+
+    @Override
+    public List<voTextFire> findtextfire() {
+        return mapper.findtextfire();
     }
 
 }

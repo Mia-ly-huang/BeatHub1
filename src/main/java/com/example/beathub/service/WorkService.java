@@ -2,6 +2,7 @@ package com.example.beathub.service;
 import com.example.beathub.entity.WorkInfo;
 import java.util.List;
 
+import com.example.beathub.vo.voTextFire;
 import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voScoreFire;
 import com.example.beathub.vo.voWorkUser;
@@ -39,4 +40,10 @@ public interface WorkService {
     List<voVideoFire> findsameVideo(Integer tagid);
     Integer sharecount(Integer workid);
     List<voVideoFire> shareshow(Integer workid);
+    List<voScoreFire> findScoreonly(String workname);
+    List<voTextFire> findtextonly(String workname);
+    List<voTextFire> findtextFire();
+    List<voTextFire> findtextcomment();
+    List<voTextFire> findtexttime();
+    List<voTextFire> findtextfire();
 }

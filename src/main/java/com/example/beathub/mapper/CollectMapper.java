@@ -73,4 +73,12 @@ public interface CollectMapper{
             "INNER JOIN userinfo ON collectinfo.uid = userinfo.uid \n"+
             "WHERE userinfo.uname= '${username}' AND collectinfo.workid= ${work_id}")
     Integer deleteCollect(@Param("username") String username, @Param("work_id") Integer work_id);
+
+    @Select("select C.uid,W.*,C.collectid,U.uname\n" +
+            "from workinfo W\n" +
+            "join collectinfo C on C.workid=W.workid\n" +
+            "join userinfo U on W.uid = U.uid\n"+
+            "where W.worksort= '${worksort}' and C.uid = ${uid} " )
+    List<voUserWorkCollect>getUserCollect(@Param("worksort")String worksort,@Param("uid") Integer uid);
+
 }

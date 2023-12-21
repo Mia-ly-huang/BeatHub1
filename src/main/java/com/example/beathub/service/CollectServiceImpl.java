@@ -77,5 +77,10 @@ public class CollectServiceImpl implements CollectService{
         return mapper.deleteCollect(uname,workid);
     }
 
+    @Override
+    public List<voUserWorkCollect> getUserCollect(String worksort, Integer uid) {
+        return mapper.getUserCollect(worksort,uid);
+    }
+
 
 }

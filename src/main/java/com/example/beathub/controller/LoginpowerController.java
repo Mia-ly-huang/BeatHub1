@@ -26,7 +26,7 @@ public class LoginpowerController {
     @Autowired
     private LoginpowerService service;
 
-    @GetMapping("/login")
+    @GetMapping("/log")
     public List<AdminInfo> getLoginInfo(String adminname){
         return service.findLoginInfo(adminname);
     }

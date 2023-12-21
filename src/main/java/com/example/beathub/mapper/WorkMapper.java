@@ -1,9 +1,6 @@
 package com.example.beathub.mapper;
 import com.example.beathub.entity.WorkInfo;
-import com.example.beathub.vo.voUserWorkLike;
-import com.example.beathub.vo.voVideoFire;
-import com.example.beathub.vo.voScoreFire;
-import com.example.beathub.vo.voWorkUser;
+import com.example.beathub.vo.*;
 import org.apache.ibatis.annotations.*;
 import java.util.List;
 import org.apache.ibatis.annotations.Delete;
@@ -65,13 +62,13 @@ public interface WorkMapper {
 
     @Select("select create_date,count(*) as musiccount from workinfo where worksort = '乐曲' group by create_date order by create_date")
     List<WorkInfo> findMusicCount();
-    @Select("SELECT w.*, COUNT(*) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc limit 32")
+    @Select("SELECT w.*, COUNT(l.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc limit 32")
     List<voVideoFire> findVideoFire();
-    @Select("SELECT w.*, COUNT(*) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc limit 6")
+    @Select("SELECT w.*, COUNT(l.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' GROUP BY w.workid order by fire desc limit 6")
     List<voVideoFire> findVideolimit();
-    @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='视频' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 40")
+    @Select("SELECT w.*, COUNT(l.workid) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='视频' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 40")
     List<voVideoFire> findVideoonly(String workname);
-    @Select("SELECT w.*, COUNT(*) AS fire, w.workname FROM workinfo w INNER JOIN userinfo u ON u.uid = w.uid left JOIN tag t ON t.tagid = w.tagid where W.workname LIKE '%${workname}%'  and state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc")
+    @Select("SELECT w.*,u.uname, COUNT(*) AS fire, w.workname FROM workinfo w INNER JOIN userinfo u ON u.uid = w.uid left JOIN tag t ON t.tagid = w.tagid where W.workname LIKE '%${workname}%'  and state='审核通过' and worksort='乐谱' GROUP BY w.workid order by fire desc limit 32")
     List<voScoreFire> findScoreFire(String workname);
 
     /**
@@ -96,11 +93,23 @@ public interface WorkMapper {
             "    tag T ON U.uname = '${uname}' AND T.tagname = '${tagname}' ")
     Integer insertWork(voWorkUser worktag);
 
-    @Select("SELECT w.*, COUNT(*) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' and tagid like '%${tagid}%' GROUP BY w.workid order by fire desc limit 4")
+    @Select("SELECT w.*, COUNT(l.workid) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='视频' and tagid like '%${tagid}%' GROUP BY w.workid order by fire desc limit 4")
     List<voVideoFire> findsameVideo(Integer tagid);
 
     @Update("update  workinfo SET sharecount = sharecount + 1 WHERE workid =#{workid}")
     Integer sharecount(Integer workid);
     @Select("select workname, sharecount from workinfo where workid=#{workid}")
     List<voVideoFire> shareshow(Integer workid);
+    @Select("SELECT w.*, COUNT(l.workid) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='乐谱' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 40")
+    List<voScoreFire> findScoreonly(String workname);
+    @Select("SELECT w.*, COUNT(l.workid) AS fire,u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid left join tag t ON t.tagid=w.tagid where state='审核通过' and worksort='专栏' and(w.workname like '%${workname}%' or u.uname like '%${workname}%' or t.tagname like '%${workname}%') GROUP BY w.workid order by fire desc limit 25")
+    List<voTextFire> findtextonly(String workname);
+    @Select("SELECT w.*, COUNT(l.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='专栏' GROUP BY w.workid order by fire desc limit 25")
+    List<voTextFire> findtextFire();
+    @Select("SELECT w.*, COUNT(c.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN commentinfo c ON w.workid = c.workid where state='审核通过' and worksort='专栏' GROUP BY w.workid order by fire desc limit 8")
+    List<voTextFire> findtextcomment();
+    @Select("SELECT w.*, COUNT(c.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN commentinfo c ON w.workid = c.workid where state='审核通过' and worksort='专栏' GROUP BY w.workid order by w.create_date desc limit 8")
+    List<voTextFire> findtexttime();
+    @Select("SELECT w.*, COUNT(l.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='专栏' GROUP BY w.workid order by fire desc limit 8")
+    List<voTextFire> findtextfire();
 }

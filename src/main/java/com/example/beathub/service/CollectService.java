@@ -4,6 +4,7 @@ import com.example.beathub.entity.CollectInfo;
 import com.example.beathub.vo.voUserWorkCollect;
 import com.example.beathub.vo.voUserWorkComment;
 import com.github.pagehelper.PageInfo;
+import org.apache.ibatis.annotations.Param;
 
 import java.util.List;
 
@@ -26,4 +27,5 @@ public interface CollectService {
     List<voUserWorkCollect> findscoreCollect();
     Integer insertcollect(voUserWorkCollect col);
     Integer deleteCollect(String uname,Integer workid);
+    List<voUserWorkCollect>getUserCollect(String worksort, Integer uid);
 }

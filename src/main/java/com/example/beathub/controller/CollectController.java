@@ -89,4 +89,9 @@ public class CollectController {
     public Integer deleteCol(@PathVariable("uname") String uname,@PathVariable("workid") Integer workid){
         return service.deleteCollect(uname,workid);
     }
+
+    @GetMapping("/list2")
+    public List<voUserWorkCollect> getCol(String worksort,Integer uid){
+        return service.getUserCollect(worksort,uid);
+    }
 }
