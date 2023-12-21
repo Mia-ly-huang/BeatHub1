@@ -1,6 +1,7 @@
 package com.example.beathub.controller;
 import com.example.beathub.entity.WorkInfo;
 import com.example.beathub.service.WorkService;
+import com.example.beathub.util.FileUtil;
 import com.example.beathub.vo.voUserWorkLike;
 import com.github.pagehelper.PageInfo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -8,9 +9,15 @@ import org.springframework.web.bind.annotation.*;
 import com.example.beathub.vo.voWorkUser;
 import com.example.beathub.vo.voVideoFire;
 import com.example.beathub.vo.voScoreFire;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("work")
@@ -238,7 +245,86 @@ public class WorkController {
     public List<voVideoFire> shareshow(@PathVariable Integer workid){
         return service.shareshow(workid);
     }
+
+
+    @PostMapping("addPic")
+    @ResponseBody
+    public String addPic(MultipartFile file) throws IOException{
+    //获取文件后缀名
+        String preName = file.getOriginalFilename().
+        substring(file.getOriginalFilename().
+       lastIndexOf("."));
+   //生成一个随机名称
+        String name = UUID.randomUUID().toString();
+        //组合成图片名
+        String newFileName = name+preName;
+        //图片写入磁盘
+        String filePath = FileUtil.getUpLoadFilePath();
+        //file.transferTo(new File(filePath,newFileName));
+        try {
+        FileUtil.uploadFile(file.getBytes(),filePath,newFileName);}
+        catch (Exception e) {
+        //TODO: handle exception
+
+        }
+        return "picture/"+newFileName;
+    }
+
+    @PostMapping("upload")
+    public String upload(MultipartFile file) {
+        String oldFileName = file.getOriginalFilename();
+        if (oldFileName == null) {
+            return "";
+        }
+        String typeName = oldFileName.substring(oldFileName.lastIndexOf('.'));
+
+            String filePath = FileUtil.getUpLoadFilePath();
+
+            String newFileName = System.currentTimeMillis() + "_" + oldFileName;
+            try {
+                FileUtil.uploadFile(file.getBytes(), filePath, newFileName);
+                System.out.println(filePath + "/" + newFileName);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+            return "http://localhost:8080/upload/"+newFileName;
+        }
+
+
+    @PostMapping("uploadmore")
+    public List<String> uploadmore(MultipartFile[] files) {
+        List<String> list = new ArrayList<>();
+        for (MultipartFile file : files) {
+            String oldFileName = file.getOriginalFilename();
+            if (oldFileName == null) {
+                return list;
+            }
+            String typeName = oldFileName.substring(oldFileName.lastIndexOf('.'));
+            if (!typeName.equals(".png") && !typeName.equals(".jpg")) {
+                return list;
+            }
+            String filePath = FileUtil.getUpLoadFilePath();
+            String newFileName = System.currentTimeMillis() + "_" + oldFileName;
+            try {
+                FileUtil.uploadFile(file.getBytes(), filePath, newFileName);
+                System.out.println(filePath + "/" + newFileName);
+                list.add(newFileName);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }
+        return list;
+    }
+
 }
+
+
+
+
+
+
+
+
 
 
 
