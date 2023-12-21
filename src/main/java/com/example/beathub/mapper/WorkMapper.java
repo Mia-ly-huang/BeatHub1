@@ -112,4 +112,6 @@ public interface WorkMapper {
     List<voTextFire> findtexttime();
     @Select("SELECT w.*, COUNT(l.workid) AS fire, u.uname FROM userinfo u INNER JOIN workinfo w ON w.uid = u.uid left JOIN likeinfo l ON w.workid = l.workid where state='审核通过' and worksort='专栏' GROUP BY w.workid order by fire desc limit 8")
     List<voTextFire> findtextfire();
+    @Select("select * from workinfo w inner join userinfo u where w.uid=u.uid and uname=#{uname}")
+    List<voWorkUser> findWorkState(String uname);
 }

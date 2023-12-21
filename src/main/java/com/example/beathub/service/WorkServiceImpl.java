@@ -180,4 +180,9 @@ public class WorkServiceImpl implements WorkService{
         return mapper.findtextfire();
     }
 
+    @Override
+    public List<voWorkUser> findWorkState(String uname) {
+        return mapper.findWorkState(uname);
+    }
+
 }

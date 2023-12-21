@@ -46,4 +46,5 @@ public interface WorkService {
     List<voTextFire> findtextcomment();
     List<voTextFire> findtexttime();
     List<voTextFire> findtextfire();
+    List<voWorkUser> findWorkState(String uname);
 }

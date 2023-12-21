@@ -303,7 +303,7 @@ public class WorkController {
         return service.findtextfire();
     }
 
-}
+
 
 
     @PostMapping("addPic")
@@ -375,6 +375,15 @@ public class WorkController {
         return list;
     }
 
+    /**
+     * 个人用户查看投稿作品信息：http://localhost:8080/work/workstate/{uname}
+     * @param uname
+     * @return
+     */
+    @GetMapping("/workstate/{uname}")
+    public List<voWorkUser> findWorkState(@PathVariable String uname){
+        return service.findWorkState(uname);
+    }
 }
 
 
