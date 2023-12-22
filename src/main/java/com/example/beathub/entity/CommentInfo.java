@@ -10,7 +10,7 @@ import java.util.Date;
 public class CommentInfo {
     private Integer cmid;
     private String cmcontent;
-    private Date create_date;
+    private String create_date;
     private Integer workid;
     private Integer uid;
 }

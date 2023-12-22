@@ -11,7 +11,7 @@ public class UserInfo {
     private String upassword;
     private boolean usex;
     private String uinterest;
-    private Date udate;
+    private String udate;
     private String phone;
 
 }

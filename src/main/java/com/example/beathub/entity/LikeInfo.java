@@ -10,5 +10,5 @@ public class LikeInfo {
     private Integer likeid;
     private Integer workid;
     private Integer uid;
-    private Date create_date;
+    private String create_date;
 }

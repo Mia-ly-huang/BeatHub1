@@ -14,7 +14,7 @@ public class voWorkUser {
     private String state;
     private String work;
     private String cover;
-    private Date create_date;
+    private String create_date;
     private Integer uid;
     private String uname;
 

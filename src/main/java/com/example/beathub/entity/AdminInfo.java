@@ -9,7 +9,7 @@ public class AdminInfo {
         private Integer adminid;
         private String adminname;
         private String adminsort;
-        private Date create_date;
+        private String create_date;
         private String phone;
         private String adminword;
         private String password;

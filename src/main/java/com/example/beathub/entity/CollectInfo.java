@@ -8,7 +8,7 @@ import java.util.*;
 
 public class CollectInfo{
     private Integer collectid;
-    private Date create_date;
+    private String create_date;
     private Integer workid;
     private Integer uid;
 
