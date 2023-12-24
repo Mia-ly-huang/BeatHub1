@@ -17,11 +17,11 @@ public class voWorkUser {
     private String create_date;
     private Integer uid;
     private String uname;
-
     private String tagname;
     private Integer tagid;
     private String tagenglish;
     private String beizhu;
+    private String feedback;
     private String phone;
    
 

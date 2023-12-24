@@ -43,7 +43,7 @@ public class AdminController {
      * @return
      */
     @GetMapping("/del/{aid}")
-    public Integer deleteBYID(@PathVariable("aid") Integer adminid){
+    public Integer deleteAdminBYID(@PathVariable("aid") Integer adminid){
         return service.deleteBYID(adminid);
     }
 }

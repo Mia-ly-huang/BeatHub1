@@ -50,7 +50,7 @@ public class UserController {
      * @return
      */
     @GetMapping("/del/{id}")
-    public Integer deleteBYID(@PathVariable("id") Integer uid){
+    public Integer deleteUserBYID(@PathVariable("id") Integer uid){
         return service.deleteBYID(uid);
     }
 
@@ -77,7 +77,7 @@ public class UserController {
 
 
     @PostMapping("change")
-    public Integer updateUsera(UserInfo userInfo){
+    public Integer updateUserself(UserInfo userInfo){
 
         return service.updateUser(userInfo);
     }
