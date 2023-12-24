@@ -49,4 +49,5 @@ public interface WorkService {
     List<voWorkUser> findWorkState(String uname);
     Integer shensuwork(voWorkUser workid);
     List<voWorkUser> findAllworkfirst(Integer workid);
+    Integer reloadwork(voWorkUser work);
 }

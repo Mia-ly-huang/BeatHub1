@@ -404,6 +404,16 @@ public class WorkController {
     public List<voWorkUser> findAllworkfirst(@PathVariable Integer workid){
         return service.findAllworkfirst(workid);
     }
+
+    /**
+     * 前端用户重新投稿视频：http://localhost:8080/work/reload
+     * @param work
+     * @return
+     */
+    @PostMapping("reload")
+    public Integer reloadwork(voWorkUser work){
+        return service.reloadwork(work);
+    }
 }
 
 

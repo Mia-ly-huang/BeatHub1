@@ -195,4 +195,9 @@ public class WorkServiceImpl implements WorkService{
         return mapper.findAllworkfirst(workid);
     }
 
+    @Override
+    public Integer reloadwork(voWorkUser work) {
+        return mapper.reloadwork(work);
+    }
+
 }
