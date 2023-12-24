@@ -11,7 +11,7 @@ import org.apache.ibatis.annotations.Update;
 
 @Mapper
 public interface WorkMapper {
-    @Select("select work.*,user.uname from workinfo work join userinfo user on work.uid = user.uid where work.workid=#{workid} order by work.create_date desc")
+    @Select("select work.*,user.uname,user.phone from workinfo work join userinfo user on work.uid = user.uid where work.workid=#{workid} order by work.create_date desc")
     List<voWorkUser> findAllWorkAndUser(@Param("workid") Integer workid);
 
     @Select("select work.*,user.uname from workinfo work\n" +
@@ -114,4 +114,8 @@ public interface WorkMapper {
     List<voTextFire> findtextfire();
     @Select("select * from workinfo w inner join userinfo u where w.uid=u.uid and uname=#{uname}")
     List<voWorkUser> findWorkState(String uname);
+    @Update("UPDATE workinfo w INNER JOIN userinfo u ON w.uid = u.uid SET w.beizhu = #{beizhu}, u.phone = #{phone} where workid=#{workid};")
+    Integer shensuwork(voWorkUser workid);
+    @Select("select * from workinfo w inner join userinfo u on w.uid=u.uid inner join tag t on w.tagid=t.tagid where w.workid=#{workid}")
+    List<voWorkUser> findAllworkfirst(Integer workid);
 }

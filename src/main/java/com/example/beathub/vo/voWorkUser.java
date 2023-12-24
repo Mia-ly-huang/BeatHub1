@@ -21,6 +21,8 @@ public class voWorkUser {
     private String tagname;
     private Integer tagid;
     private String tagenglish;
+    private String beizhu;
+    private String phone;
    
 
 }

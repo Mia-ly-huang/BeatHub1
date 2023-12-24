@@ -384,6 +384,26 @@ public class WorkController {
     public List<voWorkUser> findWorkState(@PathVariable String uname){
         return service.findWorkState(uname);
     }
+
+    /**
+     * 个人投稿作品申诉：http://localhost:8080/work/shensu
+     * @param workid
+     * @return
+     */
+    @PostMapping("shensu")
+    public Integer shensuwork(voWorkUser workid){
+        return service.shensuwork(workid);
+    }
+
+    /**
+     * 重新投稿获取信息反显：http://localhost:8080/work/first/{workid}
+     * @param workid
+     * @return
+     */
+    @GetMapping("first/{workid}")
+    public List<voWorkUser> findAllworkfirst(@PathVariable Integer workid){
+        return service.findAllworkfirst(workid);
+    }
 }
 
 

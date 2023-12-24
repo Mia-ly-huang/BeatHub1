@@ -47,4 +47,6 @@ public interface WorkService {
     List<voTextFire> findtexttime();
     List<voTextFire> findtextfire();
     List<voWorkUser> findWorkState(String uname);
+    Integer shensuwork(voWorkUser workid);
+    List<voWorkUser> findAllworkfirst(Integer workid);
 }

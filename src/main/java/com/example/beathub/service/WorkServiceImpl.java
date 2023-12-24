@@ -185,4 +185,14 @@ public class WorkServiceImpl implements WorkService{
         return mapper.findWorkState(uname);
     }
 
+    @Override
+    public Integer shensuwork(voWorkUser workid) {
+        return mapper.shensuwork(workid);
+    }
+
+    @Override
+    public List<voWorkUser> findAllworkfirst(Integer workid) {
+        return mapper.findAllworkfirst(workid);
+    }
+
 }

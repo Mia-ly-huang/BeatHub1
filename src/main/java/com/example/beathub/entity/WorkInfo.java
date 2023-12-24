@@ -27,4 +27,5 @@ public class WorkInfo {
     private Integer statecount3;
     private Integer statecount4;
     private Integer sharecount;
+    private String beizhu;
 }
