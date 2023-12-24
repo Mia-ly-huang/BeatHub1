@@ -118,6 +118,6 @@ public interface WorkMapper {
     Integer shensuwork(voWorkUser workid);
     @Select("select * from workinfo w inner join userinfo u on w.uid=u.uid inner join tag t on w.tagid=t.tagid where w.workid=#{workid}")
     List<voWorkUser> findAllworkfirst(Integer workid);
-    @Update("UPDATE workinfo w INNER JOIN userinfo u ON w.uid = u.uid inner join tag t on t.tagid=w.tagid SET w.workname = #{workname},w.introduction = #{introduction},w.work=#{work},w.tagid = (SELECT tagid FROM tag WHERE tagname =#{tagname}),w.state='待审核' where w.workid=#{workid} AND EXISTS (SELECT 1 FROM tag WHERE tagname = #{tagname});")
+    @Update("UPDATE workinfo w INNER JOIN userinfo u ON w.uid = u.uid inner join tag t on t.tagid=w.tagid SET w.workname = #{workname},w.introduction = #{introduction},w.work='${work}',w.tagid = (SELECT tagid FROM tag WHERE tagname =#{tagname}),w.state='待审核' where w.workid=#{workid} AND EXISTS (SELECT 1 FROM tag WHERE tagname = #{tagname});")
     Integer reloadwork(voWorkUser work);
 }
