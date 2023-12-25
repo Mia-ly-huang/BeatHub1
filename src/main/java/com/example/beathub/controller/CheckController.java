@@ -100,4 +100,24 @@ public class CheckController {
         PageInfo<voWorkUser> pageInfot = service.findPageText(pageNum,pageSize,workname);
         return pageInfot;
     }
+    @GetMapping("/feedbackvideo")
+    public List<voWorkUser> feedbackAllVideo(String workname){
+
+        return service.feedbackAllVideo(workname);
+    }
+    @GetMapping("/feedbackscore")
+    public List<voWorkUser> feedbackAllScore(String workname){
+
+        return service.feedbackAllScore(workname);
+    }
+    @GetMapping("/feedbackmusic")
+    public List<voWorkUser> feedbackAllMusic(String workname){
+        return service.feedbackAllMusic(workname);
+    }
+    @GetMapping("/feedbacktext")
+    public List<voWorkUser> feedbackAllText(String workname){
+
+        return service.feedbackAllText(workname);
+    }
+
 }

@@ -23,5 +23,10 @@ public interface CheckService {
     PageInfo<voWorkUser> findPageMusic(Integer pageNum,Integer pageSize,String workname);//pageNum当前第几页，pageSize每页数据**条
     PageInfo<voWorkUser> findPageText(Integer pageNum,Integer pageSize,String workname);//pageNum当前第几页，pageSize每页数据**条
 
+    List<voWorkUser> feedbackAllMusic(String workname);
+    List<voWorkUser> feedbackAllVideo(String workname);
+    List<voWorkUser> feedbackAllScore(String workname);
+    List<voWorkUser> feedbackAllText(String workname);
+
 }
 

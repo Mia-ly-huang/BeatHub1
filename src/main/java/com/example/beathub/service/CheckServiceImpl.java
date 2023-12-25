@@ -57,6 +57,10 @@ public class CheckServiceImpl implements CheckService{
     }
 
     @Override
+    public List<WorkInfo> findNocheckCount() {return  mapper.findNocheckCount();
+    }
+
+    @Override
     public PageInfo<voWorkUser> findPageVideo(Integer pageNum, Integer pageSize, String workname) {
         PageHelper.startPage(pageNum,pageSize);
         List<voWorkUser> lists = mapper.findAllVideo(workname);
@@ -89,7 +93,24 @@ public class CheckServiceImpl implements CheckService{
     }
 
     @Override
-    public List<WorkInfo> findNocheckCount() {return  mapper.findNocheckCount();
+    public List<voWorkUser> feedbackAllMusic(String workname) {
+        return mapper.feedbackAllMusic(workname);
     }
+
+    @Override
+    public List<voWorkUser> feedbackAllVideo(String workname) {
+        return mapper.feedbackAllVideo(workname);
+    }
+
+    @Override
+    public List<voWorkUser> feedbackAllScore(String workname) {
+        return mapper.feedbackAllScore(workname);
+    }
+
+    @Override
+    public List<voWorkUser> feedbackAllText(String workname) {
+        return mapper.feedbackAllText(workname);
+    }
+
 
 }

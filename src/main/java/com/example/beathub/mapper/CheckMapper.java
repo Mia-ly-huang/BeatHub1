@@ -33,4 +33,12 @@ public interface CheckMapper {
     @Select("select count(*) as statecount4 from workinfo  where state like '%${'通'}%' order by create_date;")
     List<WorkInfo> findcheckCount();
 
+    @Select("select w.workid,w.create_date,u.uname,w.workname,w.beizhu,w.feedback from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='视频' and w.state='审核不通过' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> feedbackAllVideo(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname,w.beizhu,w.feedback from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐谱' and w.state='审核不通过' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> feedbackAllScore(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname,w.beizhu,w.feedback from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='乐曲' and w.state='审核不通过' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> feedbackAllMusic(String workname);
+    @Select("select w.workid,w.create_date,u.uname,w.workname,w.beizhu,w.feedback from workinfo w join userinfo u  on w.uid=u.uid where w.worksort='专栏' and w.state='审核不通过' and w.workname like '%${workname}%' order by uname")
+    List<voWorkUser> feedbackAllText(String workname);
 }
